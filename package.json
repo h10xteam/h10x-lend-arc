@@ -1,0 +1,33 @@
+{
+  "name": "h10x-lend-arc",
+  "version": "0.4.1",
+  "private": true,
+  "description": "H10X Lend en Arc: mercados aislados de Morpho Blue para pedir USDC con acciones tokenizadas, con H10X Oracle y liquidaciones a la holandesa. v0.1.0: contratos portados desde h10x-lend v0.7.1 (Hedera).",
+  "author": "H10X team",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "preparar": "bash scripts/preparar.sh",
+    "huellas": "node scripts/huellas.mjs",
+    "seguridad": "bash scripts/seguridad.sh",
+    "herramientas": "bash scripts/instalar-herramientas.sh",
+    "cuenta:nueva": "node scripts/cuenta-nueva.mjs",
+    "cuenta:ver": "node scripts/cuenta-ver.mjs",
+    "alimentador:cuenta": "node scripts/cuenta-nueva.mjs --alimentador",
+    "arc-foundry": "node scripts/instalar-arc-foundry.mjs",
+    "desplegar": "bash scripts/desplegar.sh",
+    "comprobar": "node scripts/comprobar-despliegue.mjs",
+    "prueba:alimentador": "node scripts/pruebas-alimentador.mjs",
+    "alimentador:fuentes": "node scripts/alimentador-fuentes.mjs",
+    "alimentador": "node scripts/alimentador.mjs",
+    "alimentador:recargar": "node scripts/alimentador-recargar.mjs",
+    "verificar": "node scripts/verificar-contratos.mjs",
+    "desplegar:v04": "bash scripts/desplegar-v04.sh",
+    "agente": "node scripts/agente-protector.mjs",
+    "agente:simular": "node scripts/agente-protector.mjs --simular",
+    "pruebas:agente": "node scripts/pruebas-agente.mjs"
+  }
+}

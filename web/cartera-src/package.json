@@ -1,0 +1,19 @@
+{
+  "name": "harc-cartera",
+  "version": "0.1.0",
+  "private": true,
+  "description": "H10X Lend en Arc: módulo de WalletConnect de la web (wallets del móvil, como MetaMask, sin salir del navegador). Se compila a dist/cartera.js.",
+  "author": "H10X team",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "compilar": "esbuild cartera.js --bundle --format=esm --minify --platform=browser --target=es2020 --legal-comments=external --outfile=dist/cartera.js --define:process.env.NODE_ENV='\"production\"' --define:global=globalThis"
+  },
+  "dependencies": {
+    "@walletconnect/modal": "2.7.0",
+    "@walletconnect/universal-provider": "2.23.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

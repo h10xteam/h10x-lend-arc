@@ -1,0 +1,131 @@
+{
+  "actualizado": "2026-12-20T18:39:09.401Z",
+  "rpc": "https://arb1.arbitrum.io/rpc",
+  "fuentes": {
+    "NVDA": {
+      "chainlink": {
+        "proxy": "0x4881a4418b5f2460b21d6f08cd5aa0678a7f262f",
+        "decimales": 8,
+        "descripcion": "NVDA / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "NVDA"
+      }
+    },
+    "AAPL": {
+      "chainlink": {
+        "proxy": "0x8d0cc5f38f9e802475f2cff4f9fc7000c2e1557c",
+        "decimales": 8,
+        "descripcion": "AAPL / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "AAPL"
+      }
+    },
+    "MSFT": {
+      "chainlink": {
+        "proxy": "0xdde33fb9f21739602806580bdd73bad831dca867",
+        "decimales": 8,
+        "descripcion": "MSFT / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "MSFT"
+      }
+    },
+    "GOOGL": {
+      "chainlink": {
+        "proxy": "0x1d1a83331e9d255eb1aaf75026b60dfd00a252ba",
+        "decimales": 8,
+        "descripcion": "GOOGL / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "GOOGL"
+      }
+    },
+    "AMZN": {
+      "chainlink": {
+        "proxy": "0xd6a77691f071e98df7217bed98f38ae6d2313eba",
+        "decimales": 8,
+        "descripcion": "AMZN / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "AMZN"
+      }
+    },
+    "META": {
+      "chainlink": {
+        "proxy": "0xcd1bd86fdc33080dcf1b5715b6fce04ec6f85845",
+        "decimales": 8,
+        "descripcion": "META / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "META"
+      }
+    },
+    "TSLA": {
+      "chainlink": {
+        "proxy": "0x3609baaa0a9b1f0fe4d6cc01884585d0e191c3e3",
+        "decimales": 8,
+        "descripcion": "TSLA / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "TSLA"
+      }
+    },
+    "SPCX": {
+      "chainlink": null,
+      "sodax": {
+        "simbolo": "SPCX"
+      }
+    },
+    "SPY": {
+      "chainlink": {
+        "proxy": "0x46306f3795342117721d8ded50fbcf6df2b3cc10",
+        "decimales": 8,
+        "descripcion": "SPY / USD",
+        "desviacion": "0.5 %",
+        "latido": "86400"
+      },
+      "sodax": {
+        "simbolo": "SPY"
+      }
+    },
+    "QQQ": {
+      "chainlink": null,
+      "sodax": {
+        "simbolo": "QQQ"
+      }
+    },
+    "GLD": {
+      "chainlink": null,
+      "sodax": {
+        "simbolo": "GLD"
+      }
+    }
+  },
+  "fx": {
+    "EUR/USD": {
+      "chainlink": {
+        "proxy": "0xa14d53bc1f1c0f31b4aa3bd109344e5009051a84",
+        "decimales": 8,
+        "descripcion": "EUR / USD",
+        "desviacion": "0.1 %",
+        "latido": "3600"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# H10X Lend en Arc (testnet): web estática del paquete harc-web. Solo sirve /srv/harc-web. No toca ningún otro sitio
+# ni el Caddyfile.
+lendingarc.h10xindex.xyz {
+	root * /srv/harc-web
+	encode zstd gzip
+	file_server
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+		# Solo scripts propios (sin eval ni scripts de terceros). Lee el RPC público de Arc testnet y el precio orientativo
+		# de SODAX. Wallet del navegador (EIP-1193; sus iconos llegan como data:) o WalletConnect: relay (wss), API,
+		# verificación (iframe), iconos de las wallets y estilos en línea de su ventana, como en lend.h10xindex.xyz.
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.walletconnect.com https://*.walletconnect.org; font-src 'self'; connect-src https://rpc.testnet.arc.io https://api.sodax.com https://*.circle.com https://ethereum-sepolia-rpc.publicnode.com https://api.avax-test.network https://sepolia.optimism.io https://sepolia-rollup.arbitrum.io https://sepolia.base.org https://*.walletconnect.com https://*.walletconnect.org wss://relay.walletconnect.com wss://relay.walletconnect.org; frame-src https://verify.walletconnect.com https://verify.walletconnect.org; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		-Server
+	}
+
+	@html path / /index.html
+	header @html Cache-Control "no-cache"
+	@recursos path *.js *.css *.svg *.txt
+	header @recursos Cache-Control "public, max-age=300"
+	@fuentes path /fuentes/*.woff2
+	header @fuentes Cache-Control "public, max-age=604800"
+}

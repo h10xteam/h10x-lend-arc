@@ -1,0 +1,20 @@
+{
+  "Morpho.sol/Morpho": "6bde416e205d9c375ba8452eab14b8d3",
+  "AdaptiveCurveIrm.sol/AdaptiveCurveIrm": "6b490487a3ffad49e24f176f636df199",
+  "ManualOracle.sol/ManualOracle": "e2e5177b790b4016b15c2b303731b356",
+  "PreLiquidationFactory.sol/PreLiquidationFactory": "c3a8627c8fbc84dda7545105117d3278",
+  "PreLiquidation.sol/PreLiquidation": "a76eb39eef7ddb4e9a610d10110e9df4",
+  "H10XOracle.sol/H10XOracle": "86c00f13f8c641415f48d9437ed69726",
+  "FuenteManual.sol/FuenteManual": "959e12dd826207a9f8af42cc51c08a82",
+  "FuentePyth.sol/FuentePyth": "5132bf74d7c51152d76a7100765d4064",
+  "FabricaOraculos.sol/FabricaOraculos": "6d5471f404bd9fe6393b3637fb6af145",
+  "PizarraPrecios.sol/PizarraPrecios": "b8dba767a72d24effbf872a8807de910",
+  "FuentePizarra.sol/FuentePizarra": "9d203f6c3c2458b1b73912b745396430",
+  "FabricaPizarra.sol/FabricaPizarra": "48a34c3fdec25bc74e6929c1ea089202",
+  "Actualizador.sol/Actualizador": "b25d5a157a83df44d9fd4035c4e872ee",
+  "GrifoPorToken.sol/GrifoPorToken": "2654056d61a217816dd0d959a7053a0d",
+  "Lente.sol/Lente": "e00e8bce8cf1a41d700c08390747974f",
+  "LiquidadorSubasta.sol/LiquidadorSubasta": "11b77ab10f0d4059b864483f6b1e8f6a",
+  "PreLiquidacionSubasta.sol/PreLiquidacionSubasta": "708fdf655ec4f100d70464667ffaad18",
+  "FabricaPreLiquidacion.sol/FabricaPreLiquidacion": "59eb0609add6f02bcb05f2a078feac73"
+}

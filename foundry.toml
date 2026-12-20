@@ -1,0 +1,47 @@
+# Compilación: la misma que usa Morpho en su repositorio (commit eea7831).
+# - Sin versión de solc fija: cada fichero usa la de su pragma (0.8.19 para Morpho y el IRM, 0.8.27 para la
+#   PreLiquidation). Foundry descarga las dos la primera vez.
+# - via-IR, optimizador con 999.999 runs y bytecode_hash = none.
+# - EVM cancun por defecto y paris para Morpho.sol y el IRM, como en el foundry.toml de Morpho.
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+script = "contracts/script"
+out = "contracts/out"
+cache_path = "contracts/cache"
+libs = ["lib"]
+via_ir = true
+optimizer = true
+optimizer_runs = 999999
+bytecode_hash = "none"
+evm_version = "cancun"
+additional_compiler_profiles = [
+    { name = "paris", evm_version = "paris" },
+]
+compilation_restrictions = [
+    { paths = "contracts/vendor/morpho-blue/src/Morpho.sol", evm_version = "paris" },
+    { paths = "contracts/vendor/morpho-blue/src/periphery/adaptive-curve-irm/**", evm_version = "paris" },
+    { paths = "contracts/src/ManualOracle.sol", evm_version = "paris" },
+]
+# Los scripts leen los artefactos y escriben las direcciones desplegadas en deployments/ (nada más).
+fs_permissions = [
+    { access = "read", path = "./contracts/out" },
+    { access = "read-write", path = "./deployments" },
+]
+remappings = [
+    "morpho-blue/=contracts/vendor/morpho-blue/src/",
+    "forge-std/=lib/forge-std/src/",
+]
+
+[profile.default.fuzz]
+runs = 256
+
+# Pruebas de invariantes (contracts/test/seguridad): pocas vueltas al preparar; npm run seguridad pasa muchas más.
+[profile.default.invariant]
+runs = 32
+depth = 100
+fail_on_revert = false
+
+# Las notas de estilo de forge lint no se enseñan al compilar (se pueden ver con: forge lint).
+[lint]
+lint_on_build = false

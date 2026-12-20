@@ -1,0 +1,65 @@
+{
+ "red": "arc-testnet",
+ "version": "0.4",
+ "bloque": 1,
+ "eurc": "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
+ "escudo": "0x5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+ "fuenteEuro": "0xe5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+ "tipoFuenteEuro": "pizarra",
+ "indiceEuro": 1000,
+ "liquidezPorMercadoEurc": "2000000",
+ "mercadosEurc": [
+  {
+   "valor": "NVDA",
+   "indice": 0,
+   "grupo": "A",
+   "lltv": "625000000000000000",
+   "preLltv": "575000000000000000",
+   "token": "0x7bcd0eedb9a08fcc7704702210250845f00045fc",
+   "fuenteChainlink": "0x0000000000000000000000000000000000c0de00",
+   "fuenteSodax": "0x0000000000000000000000000000000000c0df00",
+   "oraculo": "0x0000000000000000000000000000000000e0e000",
+   "preliq": "0x0000000000000000000000000000000000e1e000",
+   "id": "0xe0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0"
+  },
+  {
+   "valor": "AAPL",
+   "indice": 1,
+   "grupo": "A",
+   "lltv": "625000000000000000",
+   "preLltv": "575000000000000000",
+   "token": "0xdcf593017ca88924c6a4462aed6298052e682942",
+   "fuenteChainlink": "0x0000000000000000000000000000000000c0de01",
+   "fuenteSodax": "0x0000000000000000000000000000000000c0df01",
+   "oraculo": "0x0000000000000000000000000000000000e0e001",
+   "preliq": "0x0000000000000000000000000000000000e1e001",
+   "id": "0xe1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"
+  },
+  {
+   "valor": "MSFT",
+   "indice": 2,
+   "grupo": "A",
+   "lltv": "625000000000000000",
+   "preLltv": "575000000000000000",
+   "token": "0xcc092e4964e6d2f0477fe53e3bbf70118190784f",
+   "fuenteChainlink": "0x0000000000000000000000000000000000c0de02",
+   "fuenteSodax": "0x0000000000000000000000000000000000c0df02",
+   "oraculo": "0x0000000000000000000000000000000000e0e002",
+   "preliq": "0x0000000000000000000000000000000000e1e002",
+   "id": "0xe2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2"
+  },
+  {
+   "valor": "SPY",
+   "indice": 8,
+   "grupo": "fondos",
+   "lltv": "770000000000000000",
+   "preLltv": "720000000000000000",
+   "token": "0x180095a68963078dba3038b3ca505b64da22a41d",
+   "fuenteChainlink": "0x0000000000000000000000000000000000c0de03",
+   "fuenteSodax": "0x0000000000000000000000000000000000c0df03",
+   "oraculo": "0x0000000000000000000000000000000000e0e003",
+   "preliq": "0x0000000000000000000000000000000000e1e003",
+   "id": "0xe3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3"
+  }
+ ]
+}

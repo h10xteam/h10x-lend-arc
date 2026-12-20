@@ -1,0 +1,17 @@
+{
+  "red": "arc-testnet",
+  "version": "0.4",
+  "bloque": 78367915,
+  "eurc": "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
+  "escudo": "0x5E9C445aB39e819865e171859905aA3dE12a655e",
+  "fuenteEuro": "0x06321f430f0E59E42650B3af21Fd9702F65f69cb",
+  "tipoFuenteEuro": "pizarra",
+  "indiceEuro": 1000,
+  "liquidezPorMercadoEurc": "4500000",
+  "mercadosEurc": [
+    {"valor": "NVDA", "indice": 0, "grupo": "A", "lltv": "625000000000000000", "preLltv": "575000000000000000", "token": "0x7bcD0EEDb9a08FCC7704702210250845f00045fc", "fuenteChainlink": "0x6204AC1F1D662774b05c9a807D3945927D646cd3", "fuenteSodax": "0x08476F8aD6e4dc37A23FEC25ab81C6dBa82FB560", "oraculo": "0x6430309Cf17aCbeEf026785b57Eb388159bcC4e3", "preliq": "0xEecA032dC17C0d5f883Aea86975696c96fa7375c", "id": "0x13330718d212243c70f074f598a730962b43b459190731c0400647f249b4d60c"},
+    {"valor": "AAPL", "indice": 1, "grupo": "A", "lltv": "625000000000000000", "preLltv": "575000000000000000", "token": "0xDCf593017ca88924C6a4462aEd6298052E682942", "fuenteChainlink": "0xb0CFDf4F34473E499A8bD15c4703346B1614c700", "fuenteSodax": "0xB32Fc501dd06567c7CB3CABF2a1ffFcCA238c239", "oraculo": "0xBC15027F5F4A84B0Db2E55A63FDC903223FcD578", "preliq": "0x14a8e9990F998ACcD388BdC6199eFfa155d7cF5f", "id": "0x4d635cabfecd8f5765d573bbfd738b876e6d649509db0229581b02d919cca16a"},
+    {"valor": "MSFT", "indice": 2, "grupo": "A", "lltv": "625000000000000000", "preLltv": "575000000000000000", "token": "0xcc092e4964E6D2F0477fe53E3BBf70118190784f", "fuenteChainlink": "0xBbaB21a700c332831d4FA9FB3952643Bbe3D241D", "fuenteSodax": "0x09b5eD7ccEA6023B1260A846E5520822A6e44537", "oraculo": "0x714Fd17a0cd3EAa6843b2769746Da9a8bc2e8987", "preliq": "0x6A568721376Da07e0e90a96BbE27573520bF301c", "id": "0xf4530cafc377633187792ac1602b7536437ef8748761209b1eb99be3162359a6"},
+    {"valor": "SPY", "indice": 8, "grupo": "fondos", "lltv": "770000000000000000", "preLltv": "720000000000000000", "token": "0x180095A68963078dbA3038b3cA505B64dA22A41d", "fuenteChainlink": "0x3572771f38325132f150Bf4132831bf7Dd9A3449", "fuenteSodax": "0xf38abEbff053fF389d46794Fe81632fD319Cd1ca", "oraculo": "0x8dbd6dcED70Ff48faACab8B2643FEf8b899d97E2", "preliq": "0x27E2Cb53381cefA49195cBeb4db57A71B79110F5", "id": "0x1b37b88a21faa721fa343dd8d5774601dd514d5d9a533294aa8118289464d5f5"}
+  ]
+}

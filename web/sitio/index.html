@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H10X Lend on Arc · testnet</title>
+<meta name="description" content="Borrow USDC against tokenized stocks on Arc, Circle's blockchain. Testnet prototype, reviewed by the team.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060807">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css?v=4">
+<script type="module" src="app.js?v=4"></script>
+</head>
+<body>
+<a class="saltar" href="#app" data-t="nav.saltar">Skip to content</a>
+<header class="barra">
+  <a class="marca" href="#inicio"><span class="logo" aria-hidden="true"></span>H10X <span>Lend</span><span class="etiqueta">Arc testnet</span></a>
+  <nav>
+    <a href="#app" data-t="nav.panel">Dashboard</a>
+    <a href="#mercados" data-t="nav.mercados">Markets</a>
+    <a href="#oraculo" data-t="nav.oraculo">Oracle</a>
+    <a href="#subastas" data-t="nav.subastas">Auctions</a>
+    <a href="#pruebas" data-t="nav.pruebas">Tests</a>
+  </nav>
+  <div class="barra-acciones">
+    <button id="idioma" class="idioma" type="button" aria-label="Cambiar idioma / Change language">Español</button>
+    <button id="cartera-cab" class="boton pequeno" type="button">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="portada">
+  <p class="insignia"><span class="punto" aria-hidden="true"></span><span data-t="portada.badge">Arc testnet · test tokens with no value</span></p>
+  <h1><span data-t="portada.t1">Borrow USDC against your </span><em data-t="portada.t2">tokenized</em><span data-t="portada.t3"> stocks.</span></h1>
+  <p class="entrada" data-t="portada.texto">Isolated markets on Morpho Blue, an oracle that understands market hours and stock splits, and liquidations sold by Dutch auction so the borrower keeps the difference.</p>
+  <div class="acciones">
+    <a class="boton" href="#app" data-t="portada.abrir">Open the dashboard</a>
+    <a class="boton secundario" href="#como" data-t="portada.como">How it works</a>
+  </div>
+  <div class="cifras portada-cifras">
+    <div class="cifra"><strong data-cfg="mercados">11</strong><span data-t="cifra.mercados">isolated markets</span></div>
+    <div class="cifra"><strong>4</strong><span data-t="cifra.grupos">collateral groups</span></div>
+    <div class="cifra"><strong data-num="85280">85,280</strong><span data-t="cifra.aperturas">market openings analysed</span></div>
+    <div class="cifra"><strong>0</strong><span data-t="cifra.morpho">lines changed in Morpho</span></div>
+  </div>
+</section>
+
+<section id="app">
+  <h2 data-t="panel.titulo">Dashboard</h2>
+  <div id="app-contenido"><p class="cargando">Reading Arc testnet…</p></div>
+</section>
+
+<section id="mercados">
+  <h2 data-t="mercados.titulo">Markets</h2>
+  <div id="lista-mercados" class="mercados-vista"><p class="cargando">Reading Arc testnet…</p></div>
+</section>
+
+<section id="como">
+  <h2 data-t="como.titulo">How it works</h2>
+  <ol class="pasos">
+    <li><h3 data-t="como.t1">Morpho Blue, unmodified</h3><p data-t="como.p1">Each stock is its own isolated market. A bad price in one market cannot drain the others.</p></li>
+    <li><h3 data-t="como.t2">H10X Oracle</h3><p data-t="como.p2">Combines independent price sources, refuses stale or disputed prices, delays sudden jumps and never accepts a stock split on its own.</p></li>
+    <li><h3 data-t="como.t3">Dutch-auction liquidations</h3><p data-t="como.p3">The bonus starts at 0% and rises over time. The liquidator who accepts the smallest bonus wins, and the rest goes back to the borrower.</p></li>
+    <li><h3 data-t="como.t4">Collateral groups from real data</h3><p data-t="como.p4">Each stock's borrowing limit comes from its worst market openings of the last 10 years: no bad debt in any of the 85,280 openings measured.</p></li>
+  </ol>
+</section>
+
+<section id="oraculo">
+  <h2 data-t="oraculo.titulo">H10X Oracle, live on testnet</h2>
+  <p class="nota" data-t="oraculo.nota">Prices from Chainlink (Arbitrum) and SODAX, published during US market hours. When no source has a recent price, the market is closed: borrowing and liquidations pause, while repaying and adding collateral always work.</p>
+  <div id="oraculos" class="rejilla"><p class="cargando">Reading Arc testnet…</p></div>
+</section>
+
+
+<section id="subastas">
+  <h2 data-t="subastas.titulo">Recent auctions (testnet)</h2>
+  <p class="nota" data-t="subastas.nota">Every liquidation goes through a Dutch auction. Here you can see the bonus the winner accepted and what went back to the borrower.</p>
+  <ol id="lista-subastas" class="eventos"><li class="cargando">Reading Arc testnet…</li></ol>
+</section>
+
+<section id="pruebas">
+  <h2 data-t="pruebas.titulo">What we have tested</h2>
+  <ul class="pruebas">
+    <li><strong>66</strong> <span data-t="pruebas.p1">contracts deployed on Arc testnet, every one with its source verified on Sourcify (creation and deployed bytecode match).</span></li>
+    <li><strong>118</strong> <span data-t="pruebas.p5">contract tests, with fuzzing and invariants, plus Arc-specific ones: USDC as an ERC-20 with a blocklist, and the full deployment script.</span></li>
+    <li><strong>11</strong> <span data-t="pruebas.p4">Platform: 11 markets across the four collateral groups, prices published in batches during US market hours, every oracle updated in one transaction and a per-token faucet.</span></li>
+    <li><strong>21/21</strong> <span data-t="pruebas.p2">H10X Oracle on Hedera testnet, with the same contracts: sources in disagreement, a 10% drop held by the brake, and a 10:1 split with no liquidations.</span></li>
+    <li><strong>19/19</strong> <span data-t="pruebas.p3">Auctions on Hedera testnet: a pre-liquidation at 2.08% instead of 5%, and 5% instead of 15% after a sharp drop, with the rest returned to the borrower.</span></li>
+  </ul>
+</section>
+
+<section id="pronto">
+  <h2 data-t="pronto.titulo">Coming next</h2>
+  <ul class="pronto">
+    <li data-t="pronto.p1">Chainlink read directly on Arc (Data Feeds and Data Streams) as the price source</li>
+    <li data-t="pronto.p2">An open-source reference liquidation bot</li>
+    <li data-t="pronto.p3">Collateral from tokenized stocks issued on Arc, as they arrive</li>
+    <li data-t="pronto.p4">An H10X Earn vault: deposit USDC and it is lent across the stock markets, with a cap per market</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p data-t="pie.texto">Testnet prototype, reviewed by the team. Test tokens have no value and are not shares. Nothing here is an offer of securities or investment advice.</p>
+  <p><span data-t="pie.hecho">Built by H10X team with Morpho Blue (unmodified) on Arc.</span> · <a href="https://h10xindex.xyz">h10xindex.xyz</a> · <a href="https://lend.h10xindex.xyz">H10X Lend on Hedera</a> · <a href="https://sentinel.h10xindex.xyz">Sentinel</a> · <a id="pie-codigo" href="https://repo.sourcify.dev/5042002" data-t="pie.codigo">Verified source</a> · <a href="cartera.js.LEGAL.txt" data-t="pie.licencias">Third-party licenses</a> · <a href="fuentes/LICENCIAS.txt" data-t="pie.fuentes">Fonts (OFL)</a></p>
+</footer>
+<div id="ventana" class="fondo-ventana" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
