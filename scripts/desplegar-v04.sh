@@ -29,7 +29,7 @@ if "$FORGE" script --help 2>/dev/null | grep -q -- '--network'; then RED=(--netw
 
 "$FORGE" build >/dev/null
 "$FORGE" test --match-path contracts/test/V04.t.sol >/tmp/harc-v04-pruebas.txt 2>&1 || { cat /tmp/harc-v04-pruebas.txt; echo "✗ Fallan las pruebas de la v0.4: no sigo."; exit 1; }
-echo "✓ Pruebas de la v0.4: $(grep -o '[0-9]* passed' /tmp/harc-v04-pruebas.txt | tail -1)"
+echo "✓ Pruebas de la v0.4: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/harc-v04-pruebas.txt | grep -oE '[0-9]+ tests? passed' | tail -1)"
 if [ "${1:-}" = "--enviar" ]; then
   [ ! -e deployments/arc-testnet-v04.json ] || { echo "Ya hay deployments/arc-testnet-v04.json: la v0.4 ya está desplegada."; exit 1; }
   export ARC_SALIDA=deployments/arc-testnet-v04.json

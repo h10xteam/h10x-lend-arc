@@ -83,3 +83,23 @@ v0.2, además: sin wallet en el navegador, «Connect wallet» abre WalletConnect
 No se ha podido probar aquí el WalletConnect real (sin salida a su relay) ni la compilación de `cartera.js` (sin npm): las dos se hacen en el VPS. Tampoco se ha podido probar aquí contra el RPC real de Arc ni con una wallet real: es lo primero que hay que mirar al publicarla (el instalador comprueba el CORS del RPC).
 
 Hecho por H10X team. Prototipo en testnet, revisado por el equipo.
+
+## v0.4.1
+
+- Panel: dirección completa de la cuenta con botón «Copiar dirección» (para el grifo de Circle).
+- Iconos de las acciones en `sitio/iconos/` (PNG de 128 px, ajustados dentro del círculo). GLD sigue con su monograma.
+  Los logos son marcas de cada empresa: no van al repositorio público.
+- `generar-config.py` cuenta por separado los mercados en USDC y en EURC.
+
+## v0.5
+
+- Cuatro vistas con el `#hash` de la dirección: **Inicio** (portada y guía), **Mercados** (mercados, oráculo y
+  subastas), **Mi cartera** y **Puente** (CCTP). En el móvil, barra de abajo como en una app; en escritorio, arriba.
+  Las anclas de antes (`#app`, `#oraculo`, `#como`…) abren su vista.
+- **Guía de inicio en 4 pasos** (USDC → acciones de prueba → depositar → pedir prestado), con su check según el estado
+  real de la cuenta y el botón del paso que toca. Sin cuenta, invita a crearla con Face ID.
+- **Mi cartera**: tipo de cuenta (passkey de Circle, MetaMask, WalletConnect), dirección completa con copiar, valor
+  total y desglose; posiciones por mercado con icono, factor de salud, barra de uso del límite, precio de liquidación y
+  auto-devolución; tus tokens con icono, saldo, valor en dólares y grifo; actividad reciente de este navegador.
+- Pulido: iconos en posiciones y tokens, estados vacíos con siguiente paso, y en el móvil la portada se acorta al
+  conectar la cuenta.

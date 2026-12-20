@@ -2,26 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>H10X Lend on Arc · testnet</title>
 <meta name="description" content="Borrow USDC against tokenized stocks on Arc, Circle's blockchain. Testnet prototype, reviewed by the team.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060807">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=4">
-<script type="module" src="app.js?v=4"></script>
+<link rel="stylesheet" href="estilos.css?v=6">
+<script type="module" src="app.js?v=6"></script>
 </head>
 <body>
-<a class="saltar" href="#app" data-t="nav.saltar">Skip to content</a>
+<a class="saltar" href="#contenido" data-t="nav.saltar">Skip to content</a>
 <header class="barra">
   <a class="marca" href="#inicio"><span class="logo" aria-hidden="true"></span>H10X <span>Lend</span><span class="etiqueta">Arc testnet</span></a>
-  <nav>
-    <a href="#app" data-t="nav.panel">Dashboard</a>
-    <a href="#mercados" data-t="nav.mercados">Markets</a>
-    <a href="#oraculo" data-t="nav.oraculo">Oracle</a>
-    <a href="#subastas" data-t="nav.subastas">Auctions</a>
-    <a href="#pruebas" data-t="nav.pruebas">Tests</a>
+  <nav class="nav-escritorio" aria-label="Sections">
+    <a href="#inicio" data-vista-link="inicio" data-t="nav.inicio">Home</a>
+    <a href="#mercados" data-vista-link="mercados" data-t="nav.mercados">Markets</a>
+    <a href="#cartera" data-vista-link="cartera" data-t="nav.cartera">My wallet</a>
+    <a href="#puente" data-vista-link="puente" data-t="nav.puente">Bridge</a>
   </nav>
   <div class="barra-acciones">
     <button id="idioma" class="idioma" type="button" aria-label="Cambiar idioma / Change language">Español</button>
@@ -29,15 +28,16 @@
   </div>
 </header>
 
-<main>
-<section id="inicio" class="portada">
+<main id="contenido" tabindex="-1">
+<section id="inicio" class="portada" data-vista="inicio">
   <p class="insignia"><span class="punto" aria-hidden="true"></span><span data-t="portada.badge">Arc testnet · test tokens with no value</span></p>
   <h1><span data-t="portada.t1">Borrow USDC against your </span><em data-t="portada.t2">tokenized</em><span data-t="portada.t3"> stocks.</span></h1>
   <p class="entrada" data-t="portada.texto">Isolated markets on Morpho Blue, an oracle that understands market hours and stock splits, and liquidations sold by Dutch auction so the borrower keeps the difference.</p>
   <div class="acciones">
-    <a class="boton" href="#app" data-t="portada.abrir">Open the dashboard</a>
+    <a class="boton" href="#mercados" data-t="portada.mercados">Explore markets</a>
     <a class="boton secundario" href="#como" data-t="portada.como">How it works</a>
   </div>
+  <div id="guia"></div>
   <div class="cifras portada-cifras">
     <div class="cifra"><strong data-cfg="mercados">11</strong><span data-t="cifra.mercados">isolated markets</span></div>
     <div class="cifra"><strong>4</strong><span data-t="cifra.grupos">collateral groups</span></div>
@@ -46,17 +46,22 @@
   </div>
 </section>
 
-<section id="app">
-  <h2 data-t="panel.titulo">Dashboard</h2>
+<section id="app" data-vista="cartera">
+  <h2 data-t="cartera.titulo">My wallet</h2>
   <div id="app-contenido"><p class="cargando">Reading Arc testnet…</p></div>
 </section>
 
-<section id="mercados">
+<section id="puente" data-vista="puente">
+  <h2 data-t="puente.titulo">Bridge</h2>
+  <div id="puente-contenido"></div>
+</section>
+
+<section id="mercados" data-vista="mercados">
   <h2 data-t="mercados.titulo">Markets</h2>
   <div id="lista-mercados" class="mercados-vista"><p class="cargando">Reading Arc testnet…</p></div>
 </section>
 
-<section id="como">
+<section id="como" data-vista="inicio">
   <h2 data-t="como.titulo">How it works</h2>
   <ol class="pasos">
     <li><h3 data-t="como.t1">Morpho Blue, unmodified</h3><p data-t="como.p1">Each stock is its own isolated market. A bad price in one market cannot drain the others.</p></li>
@@ -66,23 +71,23 @@
   </ol>
 </section>
 
-<section id="oraculo">
+<section id="oraculo" data-vista="mercados">
   <h2 data-t="oraculo.titulo">H10X Oracle, live on testnet</h2>
   <p class="nota" data-t="oraculo.nota">Prices from Chainlink (Arbitrum) and SODAX, published during US market hours. When no source has a recent price, the market is closed: borrowing and liquidations pause, while repaying and adding collateral always work.</p>
   <div id="oraculos" class="rejilla"><p class="cargando">Reading Arc testnet…</p></div>
 </section>
 
 
-<section id="subastas">
+<section id="subastas" data-vista="mercados">
   <h2 data-t="subastas.titulo">Recent auctions (testnet)</h2>
   <p class="nota" data-t="subastas.nota">Every liquidation goes through a Dutch auction. Here you can see the bonus the winner accepted and what went back to the borrower.</p>
   <ol id="lista-subastas" class="eventos"><li class="cargando">Reading Arc testnet…</li></ol>
 </section>
 
-<section id="pruebas">
+<section id="pruebas" data-vista="inicio">
   <h2 data-t="pruebas.titulo">What we have tested</h2>
   <ul class="pruebas">
-    <li><strong>66</strong> <span data-t="pruebas.p1">contracts deployed on Arc testnet, every one with its source verified on Sourcify (creation and deployed bytecode match).</span></li>
+    <li><strong>85</strong> <span data-t="pruebas.p1">contracts deployed on Arc testnet, every one with its source verified on Sourcify (creation and deployed bytecode match).</span></li>
     <li><strong>118</strong> <span data-t="pruebas.p5">contract tests, with fuzzing and invariants, plus Arc-specific ones: USDC as an ERC-20 with a blocklist, and the full deployment script.</span></li>
     <li><strong>11</strong> <span data-t="pruebas.p4">Platform: 11 markets across the four collateral groups, prices published in batches during US market hours, every oracle updated in one transaction and a per-token faucet.</span></li>
     <li><strong>21/21</strong> <span data-t="pruebas.p2">H10X Oracle on Hedera testnet, with the same contracts: sources in disagreement, a 10% drop held by the brake, and a 10:1 split with no liquidations.</span></li>
@@ -90,7 +95,7 @@
   </ul>
 </section>
 
-<section id="pronto">
+<section id="pronto" data-vista="inicio">
   <h2 data-t="pronto.titulo">Coming next</h2>
   <ul class="pronto">
     <li data-t="pronto.p1">Chainlink read directly on Arc (Data Feeds and Data Streams) as the price source</li>
@@ -105,6 +110,12 @@
   <p data-t="pie.texto">Testnet prototype, reviewed by the team. Test tokens have no value and are not shares. Nothing here is an offer of securities or investment advice.</p>
   <p><span data-t="pie.hecho">Built by H10X team with Morpho Blue (unmodified) on Arc.</span> · <a href="https://h10xindex.xyz">h10xindex.xyz</a> · <a href="https://lend.h10xindex.xyz">H10X Lend on Hedera</a> · <a href="https://sentinel.h10xindex.xyz">Sentinel</a> · <a id="pie-codigo" href="https://repo.sourcify.dev/5042002" data-t="pie.codigo">Verified source</a> · <a href="cartera.js.LEGAL.txt" data-t="pie.licencias">Third-party licenses</a> · <a href="fuentes/LICENCIAS.txt" data-t="pie.fuentes">Fonts (OFL)</a></p>
 </footer>
+<nav class="nav-movil" aria-label="Sections">
+  <a href="#inicio" data-vista-link="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg><span data-t="nav.inicio">Home</span></a>
+  <a href="#mercados" data-vista-link="mercados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span data-t="nav.mercados">Markets</span></a>
+  <a href="#cartera" data-vista-link="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M7 6V5a2 2 0 0 1 2-2h8"/></svg><span data-t="nav.cartera">My wallet</span></a>
+  <a href="#puente" data-vista-link="puente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span data-t="nav.puente">Bridge</span></a>
+</nav>
 <div id="ventana" class="fondo-ventana" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

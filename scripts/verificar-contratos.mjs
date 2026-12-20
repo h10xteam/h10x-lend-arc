@@ -33,7 +33,10 @@ const URL_SOURCIFY = (process.env.SOURCIFY || 'https://sourcify.dev/server').rep
 const SOLO = args.includes('--solo') ? (args[args.indexOf('--solo') + 1] ?? '').toLowerCase() : null;
 const EXPLORADOR = (process.env.EXPLORADOR || ARC_TESTNET.explorador).replace(/\/$/, '');
 const API = `${EXPLORADOR}/api`;
-const ENVIO = join(RAIZ, 'broadcast', 'PlataformaArc.s.sol', String(ARC_TESTNET.chainId), 'run-latest.json');
+// v0.4.2: la plataforma (PlataformaArc) y la v0.4 (V04Arc: EscudoH10X, fuentes y mercados en EURC).
+const ENVIOS = ['PlataformaArc.s.sol', 'V04Arc.s.sol']
+  .map((s) => join(RAIZ, 'broadcast', s, String(ARC_TESTNET.chainId), 'run-latest.json'))
+  .filter((r) => existsSync(r));
 const SALIDA_FORGE = join(RAIZ, 'contracts', 'out');
 
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,7 +46,7 @@ if (SOLO !== null && !/^0x[0-9a-f]{40}$/.test(SOLO)) {
   console.error('Uso: node scripts/verificar-contratos.mjs --solo 0x<dirección>');
   process.exit(1);
 }
-if (!existsSync(ENVIO)) {
+if (!ENVIOS.length) {
   console.error('✗ No está el envío de forge (broadcast/PlataformaArc.s.sol/5042002/run-latest.json).');
   process.exit(1);
 }
@@ -53,9 +56,8 @@ if (!existsSync(SALIDA_FORGE)) {
 }
 
 /* 1. Lo que se creó */
-const envio = JSON.parse(readFileSync(ENVIO, 'utf8'));
 const creados = new Map(); // dirección → { initCode, tx: hash de la transacción que lo creó }
-for (const t of envio.transactions ?? []) {
+for (const t of ENVIOS.flatMap((r) => JSON.parse(readFileSync(r, 'utf8')).transactions ?? [])) {
   if (/^CREATE2?$/.test(t.transactionType ?? '') && t.contractAddress && t.transaction?.input) {
     creados.set(t.contractAddress.toLowerCase(), { initCode: sin0x(t.transaction.input), tx: t.hash ?? null });
   }

@@ -337,7 +337,7 @@ async function pagina({ ancho = 1280, alto = 900, wallet = true, contexto } = {}
     await route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify(cuerpo) });
   });
   await page.route(/\/cartera\.js\?v=4$/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: WC_FALSO }));
-  await page.route(/\/passkey\.js\?v=4$/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: PASSKEY_FALSO }));
+  await page.route(/\/passkey\.js\?v=\d+$/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: PASSKEY_FALSO }));
   const json = (cuerpo) => ({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify(cuerpo) });
   await page.route('https://iris-api-sandbox.circle.com/**', (route) => {
     const u = new URL(route.request().url());
@@ -357,6 +357,12 @@ async function pagina({ ancho = 1280, alto = 900, wallet = true, contexto } = {}
   return { page, ctx };
 }
 const texto = (page, sel) => page.locator(sel).innerText();
+/** v0.5: cambia de vista con la barra de navegación (la de arriba en escritorio, la de abajo en el móvil). */
+async function ir(page, v) {
+  const ancho = page.viewportSize()?.width ?? 1280;
+  await page.locator(`${ancho <= 900 ? '.nav-movil' : '.nav-escritorio'} a[data-vista-link="${v}"]`).click();
+  await page.waitForFunction((x) => document.body.dataset.vista === x, v);
+}
 async function esperarTexto(page, t, ms = 15_000) {
   try {
     await page.getByText(t, { exact: false }).first().waitFor({ timeout: ms });
@@ -369,6 +375,13 @@ async function esperarTexto(page, t, ms = 15_000) {
 /* 1. Sin wallet */
 {
   const { page, ctx } = await pagina({ wallet: false });
+  // v0.5: se abre en Inicio, con la guía y la invitación a crear la cuenta con Face ID.
+  await esperarTexto(page, 'Get started in 4 steps');
+  assert.equal(await page.evaluate(() => document.body.dataset.vista), 'inicio');
+  assert.ok(await page.locator('#guia button', { hasText: 'Create account with Face ID (passkey)' }).isVisible());
+  assert.equal(await page.locator('#mercados').isVisible(), false);
+  await page.screenshot({ path: `${CAPTURAS}/1-inicio.png`, fullPage: false });
+  await ir(page, 'mercados');
   await page.locator('#mk-lista .mk-tarjeta').first().waitFor();
   assert.equal(await page.locator('#mk-lista .mk-tarjeta').count(), CFG.mercados.length);
   await page.locator('#oraculos article').first().waitFor();
@@ -414,6 +427,9 @@ async function esperarTexto(page, t, ms = 15_000) {
   st.grifo.set(CFG.mercados[0].garantia.evm, 0);
   assert.equal(await page.locator('#pie-codigo').getAttribute('href'), `https://repo.sourcify.dev/5042002/${CFG.morpho.evm}`);
   await page.screenshot({ path: `${CAPTURAS}/1-sin-wallet.png`, fullPage: false });
+  // Las anclas de antes siguen funcionando: #oraculo abre Mercados y baja hasta el oráculo.
+  await page.evaluate(() => (location.hash = 'oraculo'));
+  await page.waitForFunction(() => document.body.dataset.vista === 'mercados');
   assert.deepEqual(await page.evaluate(() => window.__csp), []);
   await ctx.close();
   console.log('✓ sin wallet en el navegador: 11 mercados, 11 oráculos con su evento, subasta; WalletConnect sin salir de la página, aviso fijo abajo con «Open MetaMask», sesión recuperada; sin bloqueos de la CSP');
@@ -423,6 +439,7 @@ async function esperarTexto(page, t, ms = 15_000) {
 {
   st.lotes = false;
   const { page, ctx } = await pagina({ wallet: false });
+  await ir(page, 'mercados');
   await page.locator('#mk-lista .mk-tarjeta').first().waitFor();
   await page.locator('.mk-tarjeta[data-valor="NVDA"] .mk-ver').click();
   await esperarTexto(page, 'Chainlink (Arbitrum)');
@@ -434,8 +451,9 @@ async function esperarTexto(page, t, ms = 15_000) {
 /* 2. Con wallet: conectar, cambiar de red, grifo, depositar, pedir, protección, devolver */
 const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
 let { page } = await pagina({ contexto: ctx });
-await page.locator('#mk-lista .mk-tarjeta').first().waitFor();
+await esperarTexto(page, 'Get started in 4 steps');
 await page.locator('#cartera-cab').click();
+assert.equal(await page.evaluate(() => document.body.dataset.vista), 'cartera');
 // Con una wallet en el navegador hay dos opciones: ella y WalletConnect.
 await esperarTexto(page, 'Choose your wallet:');
 assert.equal(await page.locator('#app .acciones button').count(), 4); // passkey (nueva y entrar), la wallet y WalletConnect
@@ -449,6 +467,10 @@ assert.deepEqual(red.rpcUrls, ['https://rpc.testnet.arc.io']);
 assert.match(await texto(page, '#app'), /50 USDC \(it also pays the fees\)/);
 assert.match(await texto(page, '.tarjeta.grifo'), /USDC\s*You have 50/);
 assert.match(await page.locator('#cartera-cab').innerText(), /0x1111…1111/);
+// v0.5: «Mi cartera» con la dirección completa, sin posiciones todavía; la guía va por el paso 2.
+assert.ok(await page.locator('.direccion-completa code', { hasText: CUENTA }).isVisible());
+assert.match(await texto(page, '.posiciones'), /No positions yet/);
+assert.match(await page.locator('#guia').textContent(), /1 of 4 done/);
 console.log('✓ conectar: una sola wallet, añade Arc testnet (USDC de 18 decimales como moneda) y cambia a ella');
 
 // Grifo: una acción y luego las demás de golpe
@@ -475,6 +497,7 @@ st.fallarNvdaEnLote = false;
 console.log('✓ grifo: pedir(tNVDA) y pedirVarios con las otras 10, con los saldos nuevos');
 
 // Depositar 2 tNVDA
+await ir(page, 'mercados');
 const tarjeta = page.locator('.mk-tarjeta[data-valor="NVDA"]');
 await tarjeta.locator('.mk-ver').click();
 await tarjeta.getByRole('button', { name: 'Deposit collateral' }).click();
@@ -511,7 +534,11 @@ await ventana.locator('.acciones').getByRole('button', { name: 'Borrow' }).click
 await esperarTexto(page, 'Done: borrow 100 USDC.');
 tx = st.enviadas.at(-1);
 assert.equal(tx.data, '0x50d8cd4b' + D(CFG.prestamo.evm) + D(m0.garantia.evm) + D(m0.oraculo.evm) + D(CFG.irm) + W(m0.lltv) + W(100_000_000n) + W(0) + D(CUENTA) + D(CUENTA));
+assert.match(await page.locator('#guia').textContent(), /4 of 4 done/);
+assert.match(await page.locator('.posiciones').textContent(), /NVIDIA[\s\S]*2 tNVDA[\s\S]*100 USDC[\s\S]*Limit used/);
+assert.match(await page.locator('ul.actividad').textContent(), /borrow 100 USDC[\s\S]*deposit 2 tNVDA/);
 console.log('✓ pedir: 300 avisa en la página (máx. 225), un rechazo de la red se explica sin abrir la wallet, y borrow(100 USDC) bien codificado');
+console.log('✓ v0.5: guía 4 de 4, la posición en «Mi cartera» con su barra de uso y la actividad anotada');
 
 // Protección
 await ventana.getByRole('tab', { name: 'Protection' }).click();
@@ -586,6 +613,7 @@ await page.keyboard.press('Escape');
 console.log('✓ escudo: approve exacto a EscudoH10X, depositar(mp, 10 USDC, 1,15, 1,40) y retirar todo');
 
 // v0.4: CCTP, enviar desde Arc a Base Sepolia (con Forwarding Service)
+await ir(page, 'puente');
 const puente = page.locator('.tarjeta', { has: page.locator('h3', { hasText: 'Move USDC between chains' }) });
 await puente.getByRole('button', { name: 'Send from Arc' }).click();
 await puente.locator('input.campo').fill('5');
@@ -612,6 +640,7 @@ await esperarTexto(page, 'Delivered on Arc.', 30_000);
   assert.equal(dirDe(quema[2]), CUENTA);
   assert.equal(dirDe(quema[3]), CFG.cctp.cadenas[4].usdc);
 }
+await ir(page, 'cartera');
 await esperarTexto(page, 'Account 0x1111…1111');
 console.log('✓ CCTP de Base Sepolia a Arc: cambio de red, approve y quema en origen, vuelta a Arc y entrega');
 
@@ -650,6 +679,8 @@ await ctx.close();
   await pp.locator('#app button', { hasText: 'Create account with Face ID (passkey)' }).click();
   await esperarTexto(pp, 'Account 0x1111…1111');
   assert.equal(await pp.evaluate(() => window.__pk.modo), 'nueva');
+  assert.match(await texto(pp, '.cuenta-tarjeta'), /Passkey account · Circle Modular Wallets/);
+  await ir(pp, 'mercados');
   const tn = pp.locator('.mk-tarjeta[data-valor="NVDA"]');
   await tn.locator('.mk-ver').click().catch(() => undefined);
   await tn.getByRole('button', { name: 'Deposit collateral' }).click();
@@ -660,6 +691,7 @@ await ctx.close();
   assert.deepEqual(await pp.evaluate(() => window.__pk.lotes), [2]);
   assert.deepEqual(await pp.evaluate(() => window.__csp), []);
   await pp.reload();
+  await ir(pp, 'cartera');
   await esperarTexto(pp, 'Account 0x1111…1111');
   console.log('✓ passkey: cuenta nueva, aprobar y depositar en una sola user operation, y se recupera al volver');
   await ctxP.close();
@@ -669,19 +701,33 @@ await ctx.close();
 {
   const ctxM = await navegador.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const { page: pm } = await pagina({ contexto: ctxM });
-  await pm.locator('#mk-lista .mk-tarjeta').first().waitFor();
+  await esperarTexto(pm, 'Get started in 4 steps');
+  assert.ok(await pm.locator('.nav-movil').isVisible());
+  assert.equal(await pm.locator('.nav-escritorio').isVisible(), false);
+  await pm.screenshot({ path: `${CAPTURAS}/3-movil-inicio.png` });
   await pm.locator('#cartera-cab').click();
   await pm.locator('#app button', { hasText: 'Cartera de prueba' }).click();
   await esperarTexto(pm, 'Account 0x1111…1111');
-  await pm.locator('#app').scrollIntoViewIfNeeded();
-  await pm.screenshot({ path: `${CAPTURAS}/3-movil-panel.png` });
-  await pm.locator('#mercados').scrollIntoViewIfNeeded();
-  await pm.screenshot({ path: `${CAPTURAS}/4-movil-mercados.png` });
-  const ancho = await pm.evaluate(() => document.documentElement.scrollWidth);
-  assert.ok(ancho <= 390, `se sale de la pantalla: ${ancho}px`);
+  assert.equal(await pm.locator('.nav-movil a.activa').getAttribute('data-vista-link'), 'cartera');
+  await pm.screenshot({ path: `${CAPTURAS}/4-movil-cartera.png` });
+  const anchos = {};
+  for (const v of ['inicio', 'mercados', 'puente', 'cartera']) {
+    await ir(pm, v);
+    await pm.waitForTimeout(300);
+    anchos[v] = await pm.evaluate(() => document.documentElement.scrollWidth);
+    if (v === 'inicio') await pm.screenshot({ path: `${CAPTURAS}/5-movil-guia.png` });
+    if (v === 'mercados') await pm.screenshot({ path: `${CAPTURAS}/6-movil-mercados.png` });
+    if (v === 'puente') await pm.screenshot({ path: `${CAPTURAS}/7-movil-puente.png` });
+  }
+  await pm.locator('.tarjeta.grifo').scrollIntoViewIfNeeded();
+  await pm.screenshot({ path: `${CAPTURAS}/8-movil-tokens.png` });
+  // La barra de abajo no tapa el último botón de la página.
+  const barra = await pm.locator('.nav-movil').boundingBox();
+  assert.ok(barra.height < 90, `barra de abajo demasiado alta: ${barra.height}`);
+  for (const [v, a] of Object.entries(anchos)) assert.ok(a <= 390, `${v} se sale de la pantalla: ${a}px`);
   assert.deepEqual(await pm.evaluate(() => window.__csp), []);
   await ctxM.close();
-  console.log('✓ móvil (390 px): sin desbordar y sin bloqueos de la CSP');
+  console.log('✓ móvil (390 px): barra de abajo con las 4 vistas, sin desbordar en ninguna y sin bloqueos de la CSP');
 }
 
 await navegador.close();

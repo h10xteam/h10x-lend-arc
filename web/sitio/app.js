@@ -79,6 +79,55 @@ const T = {
   en: {
     'nav.panel': 'Dashboard',
     'nav.saltar': 'Skip to content',
+    'nav.inicio': 'Home',
+    'nav.cartera': 'My wallet',
+    'nav.puente': 'Bridge',
+    'cartera.titulo': 'My wallet',
+    'cartera.tokens': 'Your tokens',
+    'cartera.tipoPasskey': 'Passkey account · Circle Modular Wallets',
+    'cartera.tipoWc': 'WalletConnect · {w}',
+    'cartera.total': 'Total value',
+    'cartera.desglose': 'Wallet {a} · Collateral {b} · Debt {c}',
+    'cartera.tienesValor': 'You have {x} · {v}',
+    'puente.titulo': 'Bridge',
+    'puente.nota': 'Bring USDC to Arc from other testnets, or send it out, with Circle CCTP. Native USDC is burned on one chain and minted on the other: no wrapped tokens.',
+    'puente.conectar': 'Create an account with Face ID or connect a wallet to move USDC between chains.',
+    'puente.cadenas': 'Supported testnets:',
+    'portada.mercados': 'Explore markets',
+    'guia.titulo': 'Get started in 4 steps',
+    'guia.progreso': '{n} of 4 done',
+    'guia.conectar': 'First, create an account with Face ID (no app and no seed phrase) or connect the wallet you already use.',
+    'guia.otraWallet': 'Connect a wallet',
+    'guia.usdc': 'Get test USDC',
+    'guia.usdcTexto': "On Circle's faucet, choose Arc Testnet and paste your address. On Arc, USDC pays the network fees and it is what you borrow.",
+    'guia.acciones': 'Get test stocks',
+    'guia.accionesTexto': 'Free tokenized stocks from our faucet (tNVDA, tAAPL…), once a day per token. They have no value.',
+    'guia.accionesEspera': 'You have already asked the faucet today. The tokens are in My wallet.',
+    'guia.depositar': 'Deposit collateral',
+    'guia.depositarTexto': 'Deposit your stocks in their market. While you have no debt, you can withdraw them at any time.',
+    'guia.depositarBoton': 'Deposit {s}',
+    'guia.elegirMercado': 'Choose a market',
+    'guia.pedir': 'Borrow USDC',
+    'guia.pedirTexto': 'Borrow against your collateral, below the safe limit. You can repay whenever you want.',
+    'guia.pedirBoton': 'Borrow {s}',
+    'guia.listo': 'All set. Next: turn on auto-repay, so the protector agent repays part of the loan before a liquidation.',
+    'guia.escudoBoton': 'Turn on auto-repay',
+    'guia.verCartera': 'Go to My wallet',
+    'pos.titulo': 'Your positions',
+    'pos.vacio': 'No positions yet. Follow the 4-step guide or pick a market.',
+    'pos.guia': 'Start the guide',
+    'pos.mercados': 'See markets',
+    'pos.garantia': 'Collateral',
+    'pos.deuda': 'Debt',
+    'pos.uso': 'Limit used: {p}',
+    'pos.liq': 'Liquidation at {x}',
+    'pos.escudo': 'Auto-repay on · budget {x} {s}',
+    'pos.escudoBoton': 'Auto-repay',
+    'pos.pedir': 'Borrow',
+    'act.titulo': 'Recent activity',
+    'act.nota': 'From this browser',
+    'act.vacio': 'Your transactions from this browser will show up here.',
+    'act.todo': 'See everything on the explorer',
     'grifo.unaVez': 'One request per token per day',
     'grifo.tienes': 'You have {x}',
     'grifo.pedir': 'Get {n}',
@@ -164,6 +213,9 @@ const T = {
     'app.otraWallet': 'Browser wallet',
     'app.desconectar': 'Disconnect',
     'app.cuenta': 'Account {c}',
+    'app.copiar': 'Copy address',
+    'app.copiada': 'Copied ✓',
+    'app.copiarFallo': 'Select it and copy it by hand',
     'app.redTestnet': 'Your wallet will be asked to switch to Arc testnet (chain 5042002).',
     'app.tokens': 'Test-token faucet',
     'app.mercadoCerradoAviso': 'Borrowing needs a live price. Prices are published during US market hours (Mon–Fri, 15:30–22:00 CET).',
@@ -389,6 +441,55 @@ const T = {
   es: {
     'nav.panel': 'Panel',
     'nav.saltar': 'Ir al contenido',
+    'nav.inicio': 'Inicio',
+    'nav.cartera': 'Mi cartera',
+    'nav.puente': 'Puente',
+    'cartera.titulo': 'Mi cartera',
+    'cartera.tokens': 'Tus tokens',
+    'cartera.tipoPasskey': 'Cuenta con passkey · Circle Modular Wallets',
+    'cartera.tipoWc': 'WalletConnect · {w}',
+    'cartera.total': 'Valor total',
+    'cartera.desglose': 'Wallet {a} · Garantía {b} · Deuda {c}',
+    'cartera.tienesValor': 'Tienes {x} · {v}',
+    'puente.titulo': 'Puente',
+    'puente.nota': 'Trae USDC a Arc desde otras testnets, o envíalo fuera, con Circle CCTP. El USDC nativo se quema en una cadena y se emite en la otra: sin tokens envueltos.',
+    'puente.conectar': 'Crea una cuenta con Face ID o conecta una wallet para mover USDC entre cadenas.',
+    'puente.cadenas': 'Testnets disponibles:',
+    'portada.mercados': 'Ver los mercados',
+    'guia.titulo': 'Empieza en 4 pasos',
+    'guia.progreso': '{n} de 4 hechos',
+    'guia.conectar': 'Primero, crea una cuenta con Face ID (sin app y sin frase semilla) o conecta la wallet que ya usas.',
+    'guia.otraWallet': 'Conectar una wallet',
+    'guia.usdc': 'Consigue USDC de prueba',
+    'guia.usdcTexto': 'En el grifo de Circle, elige Arc Testnet y pega tu dirección. En Arc, el USDC paga las comisiones de la red y es lo que pides prestado.',
+    'guia.acciones': 'Consigue acciones de prueba',
+    'guia.accionesTexto': 'Acciones tokenizadas gratis de nuestro grifo (tNVDA, tAAPL…), una vez al día por token. No tienen valor.',
+    'guia.accionesEspera': 'Hoy ya has pedido al grifo. Los tokens están en Mi cartera.',
+    'guia.depositar': 'Deposita garantía',
+    'guia.depositarTexto': 'Deposita tus acciones en su mercado. Mientras no tengas deuda, puedes retirarlas cuando quieras.',
+    'guia.depositarBoton': 'Depositar {s}',
+    'guia.elegirMercado': 'Elegir mercado',
+    'guia.pedir': 'Pide USDC prestado',
+    'guia.pedirTexto': 'Pide prestado con tu garantía, por debajo del límite seguro. Puedes devolverlo cuando quieras.',
+    'guia.pedirBoton': 'Pedir {s}',
+    'guia.listo': 'Todo listo. Siguiente: activa la auto-devolución, para que el agente protector devuelva parte del préstamo antes de una liquidación.',
+    'guia.escudoBoton': 'Activar la auto-devolución',
+    'guia.verCartera': 'Ir a Mi cartera',
+    'pos.titulo': 'Tus posiciones',
+    'pos.vacio': 'Aún no tienes posiciones. Sigue la guía de 4 pasos o elige un mercado.',
+    'pos.guia': 'Empezar la guía',
+    'pos.mercados': 'Ver los mercados',
+    'pos.garantia': 'Garantía',
+    'pos.deuda': 'Deuda',
+    'pos.uso': 'Límite usado: {p}',
+    'pos.liq': 'Liquidación a {x}',
+    'pos.escudo': 'Auto-devolución activa · presupuesto {x} {s}',
+    'pos.escudoBoton': 'Auto-devolución',
+    'pos.pedir': 'Pedir',
+    'act.titulo': 'Actividad reciente',
+    'act.nota': 'Desde este navegador',
+    'act.vacio': 'Aquí verás las transacciones que hagas desde este navegador.',
+    'act.todo': 'Verlo todo en el explorador',
     'grifo.unaVez': 'Una petición al día por token',
     'grifo.tienes': 'Tienes {x}',
     'grifo.pedir': 'Pedir {n}',
@@ -474,6 +575,9 @@ const T = {
     'app.otraWallet': 'Wallet del navegador',
     'app.desconectar': 'Desconectar',
     'app.cuenta': 'Cuenta {c}',
+    'app.copiar': 'Copiar dirección',
+    'app.copiada': 'Copiada ✓',
+    'app.copiarFallo': 'Selecciónala y cópiala a mano',
     'app.redTestnet': 'Se pedirá a tu wallet que cambie a Arc testnet (cadena 5042002).',
     'app.tokens': 'Grifo de tokens de prueba',
     'app.mercadoCerradoAviso': 'Para pedir prestado hace falta un precio en directo. Se publican en horario de la bolsa de EE. UU. (lunes a viernes, 15:30–22:00).',
@@ -1278,7 +1382,7 @@ const WALLETCONNECT = { id: 'walletconnect', nombre: 'WalletConnect', icono: nul
 
 /** v0.4: cuenta con passkey (Face ID / huella) de Circle Modular Wallets, con gas patrocinado. */
 let proveedorPasskey = null;
-const cargarPasskey = () => import('./passkey.js?v=4');
+const cargarPasskey = () => import('./passkey.js?v=6');
 async function crearPasskey(modo) {
   const m = await cargarPasskey();
   proveedorPasskey = await m.crear({
@@ -1399,6 +1503,7 @@ async function cambiarRedBoton() {
 }
 
 function empezarConexion() {
+  if (vista !== 'cartera') irA('cartera');
   const lista = wallets();
   // Sin wallet en el navegador (Safari o Chrome del móvil), directamente WalletConnect.
   if (lista.length === 1) return conectarCon(lista[0]);
@@ -1528,8 +1633,10 @@ async function operar(pasos, resumen) {
     }
     est.op = { tipo: 'ok', texto: t('op.hecho', { q: resumen }), idTx: ultima };
     est.campos = {};
+    anotarActividad(resumen, ultima, true);
   } catch (e) {
     est.op = { tipo: 'error', texto: t('op.error', { m: e instanceof FalloOperacion ? e.message : mensajeError(e) }), idTx: e instanceof FalloOperacion ? e.idTx : null };
+    if (e instanceof FalloOperacion && e.idTx) anotarActividad(resumen, e.idTx, false);
   }
   est.operando = false;
   pintarApp();
@@ -1854,6 +1961,7 @@ async function traerAArc() {
     }
     if (!prov.esWalletConnect) await cambiarRed().catch(() => undefined);
     est.op = { tipo: 'ok', texto: t('cc.enCamino', { c: c.nombre }) };
+    anotarActividad(t('cc.traerQue', { x: cant(importe, 6, 2), c: c.nombre }), hash, true, c.explorador);
     seguirReenvio(c.dominio, hash, null);
   } catch (e) {
     est.op = { tipo: 'error', texto: t('op.error', { m: mensajeError(e) }) };
@@ -1937,6 +2045,28 @@ function boton(texto, fn, o = {}) {
   b.addEventListener('click', fn);
   return b;
 }
+async function copiarTexto(texto, b) {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(texto);
+    ok = true;
+  } catch {
+    // Sin permiso para el portapapeles: copia con un textarea oculto (Safari antiguo).
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    ta.setSelectionRange(0, texto.length);
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+  }
+  if (!b?.isConnected) return;
+  b.textContent = ok ? t('app.copiada') : t('app.copiarFallo');
+  setTimeout(() => { if (b.isConnected) b.textContent = t('app.copiar'); }, 2500);
+}
 function filas(dl, pares) {
   for (const [k, v] of pares) dl.append(el('dt', null, k), el('dd', null, v));
 }
@@ -1989,6 +2119,8 @@ function maxRetirable(m, n) {
 }
 
 function botonCabecera() {
+  // v0.5: con la cuenta conectada, en el móvil la portada se acorta y la guía sube.
+  document.body.classList.toggle('conectado', Boolean(est.usuario));
   const b = caja('cartera-cab');
   if (!b) return;
   if (est.usuario) {
@@ -2070,13 +2202,204 @@ function pintarApp(forzar = true) {
   pintarToast();
   // Las tarjetas de mercados enseñan la posición del usuario en sus detalles: se repintan con el panel.
   pintarMercados();
+  pintarGuia();
+  pintarPuente(forzar);
+  pintarCartera(forzar);
+}
+
+/* VISTAS (v0.5): Inicio · Mercados · Mi cartera · Puente, con el #hash de la dirección */
+const VISTAS = ['inicio', 'mercados', 'cartera', 'puente'];
+// Anclas de antes y secciones de dentro de una vista: abren su vista y bajan hasta ellas.
+const ANCLAS = { app: 'cartera', como: 'inicio', pruebas: 'inicio', pronto: 'inicio', oraculo: 'mercados', subastas: 'mercados' };
+let vista = 'inicio';
+function leerHash() {
+  const h = location.hash.slice(1);
+  if (VISTAS.includes(h)) return { vista: h, ancla: null };
+  if (Object.hasOwn(ANCLAS, h)) return { vista: ANCLAS[h], ancla: h };
+  return null;
+}
+function aplicarVista(desplazar = true) {
+  const r = leerHash();
+  if (r) vista = r.vista;
+  document.body.dataset.vista = vista;
+  for (const a of document.querySelectorAll('[data-vista-link]')) {
+    const activa = a.getAttribute('data-vista-link') === vista;
+    a.classList.toggle('activa', activa);
+    if (activa) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  if (!desplazar || !r) return;
+  if (r.ancla) requestAnimationFrame(() => caja(r.ancla)?.scrollIntoView());
+  else window.scrollTo(0, 0);
+}
+function irA(v) {
+  if (location.hash === `#${v}`) aplicarVista();
+  else location.hash = v;
+}
+
+/* GUÍA DE INICIO (v0.5): cuatro pasos con su check, según el estado real de la cuenta */
+const mercadoUsdDe = (token) => CFG.mercados.find((m) => m.garantia.id === token.id && !m.prestamo.euro);
+const dolares6 = (v) => `$${nf(2).format(Number(v) / 1e6)}`;
+const importe = (v, m) => `${m.prestamo.euro ? '€' : '$'}${nf(2).format(Number(v) / 10 ** m.prestamo.decimales)}`;
+const precioTexto = (p18, m) => `${m.prestamo.euro ? '€' : '$'}${nf(2).format(Number(p18 / 10n ** 14n) / 1e4)}`;
+/** Valor en dólares (6 decimales) de lo que la cuenta tiene de una acción, al precio de su mercado en USDC. */
+function valorToken(x) {
+  const m = mercadoUsdDe(x);
+  if (!m) return 0n;
+  return (saldo(x) * numeros(m).precio) / 10n ** BigInt(x.decimales + 12);
+}
+
+function pasosGuia() {
+  const u = est.usuario;
+  const nums = CFG.mercados.map((m) => ({ m, n: numeros(m) }));
+  const conGarantia = nums.filter(({ n }) => n.pos.garantia > 0n);
+  const conDeuda = nums.filter(({ n }) => n.deuda > 0n);
+  const hecho = [
+    Boolean(u && (u.gas > 0n || saldo(CFG.prestamo) > 0n)),
+    Boolean(u && TOKENS_GRIFO.some((x) => saldo(x) > 0n)),
+    conGarantia.length > 0,
+    conDeuda.length > 0,
+  ];
+  // Un paso hecho da por hechos los anteriores (quien ya pidió prestado tiene USDC, aunque no viniera del grifo).
+  for (let i = hecho.length - 2; i >= 0; i--) hecho[i] = hecho[i] || hecho[i + 1];
+  return { hecho, conGarantia, conDeuda };
+}
+
+function pintarGuia() {
+  const nodo = caja('guia');
+  if (!nodo) return;
+  vaciar(nodo);
+  const u = est.usuario;
+  const { hecho, conGarantia, conDeuda } = pasosGuia();
+  const n = hecho.filter(Boolean).length;
+  const actual = u ? hecho.indexOf(false) : -1;
+  const art = el('article', 'guia');
+  const cab = el('div', 'guia-cab');
+  cab.append(el('h3', null, t('guia.titulo')), el('span', 'sub', t('guia.progreso', { n })));
+  const barra = el('div', 'guia-barra');
+  const relleno = el('span');
+  relleno.style.width = `${(n / 4) * 100}%`;
+  barra.append(relleno);
+  art.append(cab, barra);
+
+  if (!u) {
+    const p = el('div', 'guia-conectar');
+    p.append(el('p', null, t('guia.conectar')));
+    const acc = el('div', 'acciones');
+    const pk = passkeys()[0];
+    if (pk) acc.append(boton(t('pk.crear'), () => conectarCon(pk), { desactivado: est.conectando }));
+    acc.append(boton(t('guia.otraWallet'), () => empezarConexion(), { clase: pk ? 'secundario' : '', desactivado: est.conectando }));
+    p.append(acc);
+    art.append(p);
+  }
+
+  const claves = ['usdc', 'acciones', 'depositar', 'pedir'];
+  const ol = el('ol', 'guia-pasos');
+  claves.forEach((k, i) => {
+    const li = el('li', `guia-paso ${hecho[i] ? 'hecho' : i === actual ? 'actual' : 'pendiente'}`);
+    li.append(el('span', 'guia-num', hecho[i] ? '✓' : String(i + 1)));
+    const cuerpo = el('div');
+    cuerpo.append(el('strong', null, t(`guia.${k}`)));
+    if (i === actual) {
+      cuerpo.append(el('p', null, t(`guia.${k}Texto`)));
+      const acc = el('div', 'acciones');
+      if (k === 'usdc') {
+        acc.append(boton(t('app.copiar'), (e) => copiarTexto(u.evm, e.currentTarget), { clase: 'pequeno' }));
+        const a = enlace(CFG.grifoUsdc, `${t('grifo.usdc')} ↗`);
+        a.className = 'boton secundario pequeno';
+        acc.append(a);
+      } else if (k === 'acciones') {
+        const listos = TOKENS_GRIFO.filter((x) => estadoGrifo(x).tipo === 'listo');
+        if (listos.length) acc.append(boton(t('grifo.todos', { n: listos.length }), () => pedirGrifo(listos), { clase: 'pequeno' }));
+        else cuerpo.append(el('p', 'sub', t('guia.accionesEspera')));
+        acc.append(boton(t('guia.verCartera'), () => irA('cartera'), { clase: 'secundario pequeno' }));
+      } else if (k === 'depositar') {
+        // La acción que más vale en la wallet, en su mercado en USDC.
+        const x = TOKENS_GRIFO.filter((y) => saldo(y) > 0n && mercadoUsdDe(y)).sort((a, b) => (valorToken(b) > valorToken(a) ? 1 : -1))[0];
+        if (x) acc.append(boton(t('guia.depositarBoton', { s: x.simbolo }), () => abrirVentana(mercadoUsdDe(x), 'depositar'), { clase: 'pequeno' }));
+        acc.append(boton(t('guia.elegirMercado'), () => irA('mercados'), { clase: 'secundario pequeno' }));
+      } else if (k === 'pedir') {
+        const { m, n: nm } = conGarantia.sort((a, b) => (aUsd(b.n.valor, b.m) > aUsd(a.n.valor, a.m) ? 1 : -1))[0];
+        acc.append(boton(t('guia.pedirBoton', { s: m.prestamo.simbolo }), () => abrirVentana(m, 'pedir'), { clase: 'pequeno' }));
+        if (!nm.estado.abierto) cuerpo.append(el('p', 'sub', t('app.mercadoCerradoAviso')));
+      }
+      cuerpo.append(acc);
+    }
+    li.append(cuerpo);
+    ol.append(li);
+  });
+  art.append(ol);
+
+  if (n === 4) {
+    const fin = el('div', 'guia-final');
+    fin.append(el('p', null, t('guia.listo')));
+    const acc = el('div', 'acciones');
+    const conEscudo = conDeuda[0]?.m;
+    if (CFG.escudo && conEscudo) acc.append(boton(t('guia.escudoBoton'), () => abrirVentana(conEscudo, 'escudo'), { clase: 'pequeno' }));
+    acc.append(boton(t('guia.verCartera'), () => irA('cartera'), { clase: 'secundario pequeno' }));
+    fin.append(acc);
+    art.append(fin);
+  }
+  nodo.append(art);
+}
+
+/* PUENTE (v0.5): la tarjeta de CCTP en su propia vista */
+function pintarPuente(forzar = true) {
+  const nodo = caja('puente-contenido');
+  if (!nodo) return;
+  const activo = document.activeElement;
+  if (!forzar && activo && activo.tagName === 'INPUT' && nodo.contains(activo)) return;
+  vaciar(nodo);
+  if (!CFG.cctp) return;
+  if (!est.usuario) {
+    const a = el('article', 'tarjeta');
+    a.append(el('p', null, t('puente.conectar')));
+    const acc = el('div', 'acciones');
+    const pk = passkeys()[0];
+    if (pk) acc.append(boton(t('pk.crear'), () => conectarCon(pk), { desactivado: est.conectando }));
+    acc.append(boton(t('guia.otraWallet'), () => empezarConexion(), { clase: pk ? 'secundario' : '', desactivado: est.conectando }));
+    a.append(acc);
+    nodo.append(a);
+  } else nodo.append(tarjetaPuente());
+  const cad = el('p', 'sub cadenas');
+  cad.append(`${t('puente.cadenas')} `);
+  for (const c of CFG.cctp.cadenas) cad.append(el('span', 'mk-etiqueta', c.nombre), ' ');
+  nodo.append(cad);
+}
+
+/* MI CARTERA (v0.5): cuenta, posiciones, tokens y actividad */
+function tipoCartera() {
+  const p = cartera.proveedor;
+  if (p?.esPasskey) return t('cartera.tipoPasskey');
+  if (p?.esWalletConnect) return t('cartera.tipoWc', { w: p.nombreWallet?.() || 'WalletConnect' });
+  return walletsNavegador().find((x) => x.id === cartera.id)?.nombre || t('app.otraWallet');
+}
+
+function totales(nums) {
+  let valor = 0n;
+  let deuda = 0n;
+  let puedes = 0n;
+  let peor = null;
+  for (const { m, n } of nums) {
+    valor += aUsd(n.valor, m);
+    deuda += aUsd(n.deuda, m);
+    if (n.estado.abierto) puedes += aUsd(n.recomendado, m);
+    const hf = factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv);
+    if (hf !== null && (peor === null || hf < peor)) peor = hf;
+  }
+  let wallet = asociado(CFG.prestamo) ? saldo(CFG.prestamo) : est.usuario.gas / 10n ** 12n;
+  if (CFG.eurc && est.euro) wallet += (saldo(CFG.eurc) * est.euro) / WAD;
+  for (const x of TOKENS_GRIFO) wallet += valorToken(x);
+  return { valor, deuda, puedes, peor, wallet };
+}
+
+function pintarCartera(forzar = true) {
   const co = caja('app-contenido');
   if (!co) return;
   // Los refrescos periódicos no repintan mientras el usuario escribe en un campo (perdería el foco).
   const activo = document.activeElement;
   if (!forzar && activo && activo.tagName === 'INPUT' && co.contains(activo)) return;
   vaciar(co);
-
 
   if (!est.usuario) {
     const a = el('article', 'tarjeta conectar');
@@ -2121,13 +2444,25 @@ function pintarApp(forzar = true) {
   }
 
   const u = est.usuario;
-  const cab = el('div', 'cuenta');
-  cab.append(el('strong', null, t('app.cuenta', { c: u.id })), el('span', 'sub', t('app.usdc', { h: cant(u.gas, 18, 2) })));
-  const acc = el('div', 'acciones');
-  acc.append(enlace(`${CFG.explorador}/address/${u.evm}`, t('comun.verHashscan')));
-  acc.append(boton(t('app.desconectar'), () => desconectar(), { clase: 'secundario pequeno' }));
-  cab.append(acc);
-  co.append(cab);
+  const nums = CFG.mercados.map((m) => ({ m, n: numeros(m) }));
+  const tot = totales(nums);
+
+  // Cuenta: tipo, dirección completa con copiar, valor total y desglose
+  const art = el('article', 'tarjeta cuenta-tarjeta');
+  const fila1 = el('div', 'cuenta');
+  fila1.append(el('span', 'sub cuenta-tipo', tipoCartera()), boton(t('app.desconectar'), () => desconectar(), { clase: 'secundario pequeno' }));
+  art.append(fila1, el('strong', 'cuenta-id', t('app.cuenta', { c: u.id })));
+  const dir = el('div', 'direccion-completa');
+  const ex = enlace(`${CFG.explorador}/address/${u.evm}`, `${t('comun.verHashscan')} ↗`);
+  dir.append(el('code', null, u.evm), boton(t('app.copiar'), (e) => copiarTexto(u.evm, e.currentTarget), { clase: 'secundario pequeno' }), ex);
+  art.append(dir);
+  const total = el('div', 'valor-total');
+  const neto = tot.wallet + tot.valor - tot.deuda;
+  total.append(el('span', 'sub', t('cartera.total')), el('strong', null, dolares6(neto > 0n ? neto : 0n)));
+  total.append(el('span', 'sub', t('cartera.desglose', { a: dolares6(tot.wallet), b: dolares6(tot.valor), c: dolares6(tot.deuda) })));
+  art.append(total, el('span', 'sub', t('app.usdc', { h: cant(u.gas, 18, 2) })));
+  co.append(art);
+
   if (cartera.chainId && cartera.chainId !== CADENA_HEX) {
     const p = el('div', 'aviso error');
     p.append(el('span', null, `${t('app.redMal')} `), boton(t('app.cambiarRed'), cambiarRedBoton, { clase: 'pequeno' }));
@@ -2140,107 +2475,181 @@ function pintarApp(forzar = true) {
   }
 
   // Resumen
-  const nums = CFG.mercados.map((m) => ({ m, n: numeros(m) }));
   const p = CFG.prestamo;
-  let totalValor = 0n;
-  let totalDeuda = 0n;
-  let totalPuedes = 0n;
-  let peor = null;
-  for (const { m, n } of nums) {
-    totalValor += aUsd(n.valor, m);
-    totalDeuda += aUsd(n.deuda, m);
-    if (n.estado.abierto) totalPuedes += aUsd(n.recomendado, m);
-    const hf = factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv);
-    if (hf !== null && (peor === null || hf < peor)) peor = hf;
-  }
   const res = el('div', 'cifras');
   res.append(
-    cifra(totalValor === 0n && nums.some(({ n }) => n.pos.garantia > 0n) ? '—' : `$${nf(2).format(Number(totalValor) / 10 ** p.decimales)}`, t('panel.resGarantia')),
-    cifra(`$${cant(totalDeuda, p.decimales, 2)}`, t('panel.resDeuda')),
-    cifra('', t('panel.resSalud'), chipSalud(peor)),
-    cifra(`$${cant(totalPuedes, p.decimales, 2)}`, t('panel.resPuedes')),
+    cifra(tot.valor === 0n && nums.some(({ n }) => n.pos.garantia > 0n) ? '—' : `$${nf(2).format(Number(tot.valor) / 10 ** p.decimales)}`, t('panel.resGarantia')),
+    cifra(`$${cant(tot.deuda, p.decimales, 2)}`, t('panel.resDeuda')),
+    cifra('', t('panel.resSalud'), chipSalud(tot.peor)),
+    cifra(`$${cant(tot.puedes, p.decimales, 2)}`, t('panel.resPuedes')),
   );
   co.append(res);
   co.append(el('p', 'sub ayuda-salud', t('salud.ayuda')));
 
-  // Tus garantías y tus préstamos
-  const dos = el('div', 'dos');
-  const g = el('article', 'tarjeta');
-  g.append(el('h3', null, t('panel.tusGarantias')));
-  const conGarantia = nums.filter(({ n }) => n.pos.garantia > 0n);
-  if (!conGarantia.length) g.append(el('p', 'sub', t('panel.sinGarantia')));
-  for (const { m, n } of conGarantia) {
-    const f = el('div', 'fila-pos');
-    const izq = el('div');
-    izq.append(el('strong', null, `${cant(n.pos.garantia, m.garantia.decimales)} ${m.garantia.simbolo}`), el('span', 'sub', n.precio > 0n ? `$${nf(2).format(Number(n.valor) / 10 ** p.decimales)}` : '—'));
-    f.append(izq, el('span', `estado ${n.estado.clase}`, t(n.estado.clave, n.estado.vars)), boton(t('panel.gestionar'), () => abrirVentana(m, 'retirar'), { clase: 'secundario pequeno' }));
-    g.append(f);
-  }
-  const d = el('article', 'tarjeta');
-  d.append(el('h3', null, t('panel.tusPrestamos')));
-  const conDeuda = nums.filter(({ n }) => n.deuda > 0n);
-  if (!conDeuda.length) d.append(el('p', 'sub', t('panel.sinPrestamos')));
-  for (const { m, n } of conDeuda) {
-    const mercado = est.mercados.get(m.valor);
-    const f = el('div', 'fila-pos');
-    const izq = el('div');
-    izq.append(
-      el('strong', null, `${cant(n.deuda, m.prestamo.decimales, 2)} ${m.prestamo.simbolo}`),
-      el('span', 'sub', `${t('panel.conMercado', { s: m.garantia.simbolo })} · ${mercado?.tasa != null ? `${pctNum(apyPrestamo(mercado))} APY` : '—'}`),
-    );
-    f.append(izq, chipSalud(factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv)), boton(t('panel.gestionar'), () => abrirVentana(m, 'devolver'), { clase: 'secundario pequeno' }));
-    d.append(f);
-  }
-  dos.append(g, d);
-  co.append(dos);
+  co.append(tarjetaPosiciones(nums));
   if (u.enRetirados?.length) co.append(tarjetaRetirados(u.enRetirados));
-
   co.append(tarjetaGrifo());
-  if (CFG.cctp) co.append(tarjetaPuente());
+  co.append(tarjetaActividad(u));
 
   if (CFG.mercados.every((m) => !estadoOraculo(est.oraculos.get(m.valor), Date.now() / 1000).abierto)) {
     co.append(el('p', 'nota', t('app.mercadoCerradoAviso')));
   }
 }
 
-/** Grifo: cada token con su saldo y su botón (una petición al día por token); «pedir todos» pide los que estén listos. */
+function tarjetaPosiciones(nums) {
+  const art = el('article', 'tarjeta posiciones');
+  const con = nums.filter(({ n }) => n.pos.garantia > 0n || n.deuda > 0n);
+  const cab = el('div', 'cabecera');
+  cab.append(el('h3', null, t('pos.titulo')));
+  if (con.length) cab.append(el('span', 'sub', String(con.length)));
+  art.append(cab);
+  if (!con.length) {
+    const v = el('div', 'vacio-cta');
+    v.append(el('p', 'sub', t('pos.vacio')));
+    const acc = el('div', 'acciones');
+    acc.append(boton(t('pos.guia'), () => irA('inicio'), { clase: 'pequeno' }), boton(t('pos.mercados'), () => irA('mercados'), { clase: 'secundario pequeno' }));
+    v.append(acc);
+    art.append(v);
+    return art;
+  }
+  for (const { m, n } of con) art.append(filaPosicion(m, n));
+  return art;
+}
+
+function filaPosicion(m, n) {
+  const g = m.garantia;
+  const p = m.prestamo;
+  const c = catalogoDe(m.accion);
+  const f = el('div', 'posicion');
+  const cab = el('div', 'posicion-cab');
+  const tit = el('div', 'mk-titulo');
+  tit.append(el('strong', null, c?.nombre || m.nombre), el('span', 'sub', `${g.simbolo} → ${p.simbolo}`));
+  const hf = factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv);
+  cab.append(icono(m.accion, c?.sector), tit, chipSalud(hf));
+  f.append(cab);
+  const datos = el('div', 'posicion-datos');
+  const d1 = el('div');
+  d1.append(el('span', 'sub', t('pos.garantia')), el('strong', null, `${cant(n.pos.garantia, g.decimales)} ${g.simbolo}`), el('span', 'sub', n.precio > 0n ? importe(n.valor, m) : '—'));
+  const mercado = est.mercados.get(m.valor);
+  const d2 = el('div');
+  d2.append(el('span', 'sub', t('pos.deuda')), el('strong', null, `${cant(n.deuda, p.decimales, 2)} ${p.simbolo}`), el('span', 'sub', mercado?.tasa != null ? `${pctNum(apyPrestamo(mercado))} APY` : '—'));
+  datos.append(d1, d2);
+  f.append(datos);
+  if (n.deuda > 0n && n.valor > 0n) {
+    // Uso del límite: deuda ÷ (garantía × LLTV). Al 100 %, la posición se puede liquidar.
+    const limite = (n.valor * m.lltv) / WAD;
+    const uso = limite > 0n ? Number((n.deuda * 10_000n) / limite) / 100 : 0;
+    const bloque = el('div', 'uso');
+    const fila = el('div', 'uso-fila');
+    fila.append(el('span', null, t('pos.uso', { p: pctNum(Math.min(uso, 999)) })), el('span', 'sub', t('pos.liq', { x: precioTexto(n.precioLiq, m) })));
+    const barra = el('div', `uso-barra ${claseSalud(hf)}`);
+    barra.setAttribute('aria-hidden', 'true');
+    const relleno = el('span');
+    relleno.style.width = `${Math.min(100, Math.max(2, uso))}%`;
+    barra.append(relleno);
+    bloque.append(fila, barra);
+    f.append(bloque);
+  }
+  const esc = est.usuario?.escudo?.get(m.valor);
+  if (esc && esc.presupuesto > 0n) f.append(el('span', 'insignia-escudo', t('pos.escudo', { x: cant(esc.presupuesto, p.decimales, 2), s: p.simbolo })));
+  const acc = el('div', 'acciones');
+  acc.append(boton(t('panel.gestionar'), () => abrirVentana(m, n.deuda > 0n ? 'devolver' : 'retirar'), { clase: 'secundario pequeno' }));
+  if (n.estado.abierto && n.puedePedir > 0n) acc.append(boton(t('pos.pedir'), () => abrirVentana(m, 'pedir'), { clase: 'secundario pequeno' }));
+  if (CFG.escudo && n.deuda > 0n) acc.append(boton(t('pos.escudoBoton'), () => abrirVentana(m, 'escudo'), { clase: 'secundario pequeno' }));
+  f.append(acc);
+  return f;
+}
+
+/* Actividad: las operaciones hechas desde este navegador (localStorage, por cuenta), con su enlace al explorador. */
+const claveActividad = () => `h10x.arc.actividad.${cartera.cuenta}`;
+function leerActividad() {
+  if (!cartera.cuenta) return [];
+  try {
+    const l = JSON.parse(localStorage.getItem(claveActividad()) || '[]');
+    if (!Array.isArray(l)) return [];
+    return l.filter((a) => a && typeof a.texto === 'string' && Number.isFinite(a.cuando) && (a.url === null || (typeof a.url === 'string' && a.url.startsWith('https://'))));
+  } catch {
+    return [];
+  }
+}
+function anotarActividad(texto, hash, ok, explorador = CFG.explorador) {
+  if (!cartera.cuenta) return;
+  const url = typeof hash === 'string' && /^0x[0-9a-fA-F]{64}$/.test(hash) && /^https:\/\//.test(explorador || '') ? `${explorador.replace(/\/$/, '')}/tx/${hash}` : null;
+  try {
+    const l = leerActividad();
+    l.unshift({ texto: String(texto).slice(0, 160), url, ok: Boolean(ok), cuando: Math.floor(Date.now() / 1000) });
+    localStorage.setItem(claveActividad(), JSON.stringify(l.slice(0, 20)));
+  } catch {
+    /* sin almacenamiento */
+  }
+}
+function tarjetaActividad(u) {
+  const art = el('article', 'tarjeta');
+  const cab = el('div', 'cabecera');
+  cab.append(el('h3', null, t('act.titulo')), el('span', 'sub', t('act.nota')));
+  art.append(cab);
+  const lista = leerActividad();
+  if (!lista.length) art.append(el('p', 'sub', t('act.vacio')));
+  else {
+    const ul = el('ul', 'actividad');
+    for (const a of lista.slice(0, 8)) {
+      const li = el('li');
+      li.append(el('span', a.ok ? 'act-ok' : 'act-fallo', a.ok ? '✓' : '✕'));
+      const medio = el('div');
+      medio.append(el('span', null, a.texto), el('span', 'sub', fechaHora(a.cuando)));
+      li.append(medio, a.url ? enlace(a.url, t('op.ver')) : el('span'));
+      ul.append(li);
+    }
+    art.append(ul);
+  }
+  const pie = el('p', 'sub');
+  pie.append(enlace(`${CFG.explorador}/address/${u.evm}`, `${t('act.todo')} ↗`));
+  art.append(pie);
+  return art;
+}
+
+/** Tus tokens (v0.5): cada uno con su icono, saldo, valor y su botón de grifo (una petición al día por token). */
+function iconoMoneda(simbolo) {
+  const i = el('span', 'icono monograma moneda', simbolo === 'EURC' ? '€' : '$');
+  i.style.setProperty('--claro', '#dbe8ff');
+  i.style.setProperty('--oscuro', simbolo === 'EURC' ? '#1d4ed8' : '#2775ca');
+  i.setAttribute('aria-hidden', 'true');
+  return i;
+}
 function tarjetaGrifo() {
   const art = el('article', 'tarjeta grifo');
   const cab = el('div', 'cabecera');
-  cab.append(el('h3', null, t('app.tokens')), el('span', 'sub', t('grifo.unaVez')));
+  cab.append(el('h3', null, t('cartera.tokens')), el('span', 'sub', t('grifo.unaVez')));
   art.append(cab);
   const lista = el('ul', 'grifo-lista');
-  const usdc = el('li');
-  const izqU = el('div');
-  izqU.append(el('strong', null, CFG.prestamo.simbolo), el('span', 'sub', t('grifo.tienes', { x: cant(saldo(CFG.prestamo), CFG.prestamo.decimales, 2) })));
-  const bu = enlace(CFG.grifoUsdc, t('grifo.usdc'));
-  bu.className = 'boton secundario pequeno';
-  usdc.append(izqU, bu);
-  lista.append(usdc);
-  if (CFG.eurc) {
+  const fila = (icon, simbolo, cantidad, valor, b) => {
     const li = el('li');
     const izq = el('div');
-    izq.append(el('strong', null, CFG.eurc.simbolo), el('span', 'sub', t('grifo.tienes', { x: cant(saldo(CFG.eurc), CFG.eurc.decimales, 2) })));
-    const b = enlace(CFG.grifoUsdc, t('grifo.usdc'));
-    b.className = 'boton secundario pequeno';
-    li.append(izq, b);
+    izq.append(el('strong', null, simbolo), el('span', 'sub', valor ? t('cartera.tienesValor', { x: cantidad, v: valor }) : t('grifo.tienes', { x: cantidad })));
+    li.append(icon, izq, b);
     lista.append(li);
+  };
+  const usdc = saldo(CFG.prestamo);
+  const bu = enlace(CFG.grifoUsdc, `${t('grifo.usdc')} ↗`);
+  bu.className = 'boton secundario pequeno';
+  fila(iconoMoneda('USDC'), CFG.prestamo.simbolo, cant(usdc, CFG.prestamo.decimales, 2), null, bu);
+  if (CFG.eurc) {
+    const b = enlace(CFG.grifoUsdc, `${t('grifo.usdc')} ↗`);
+    b.className = 'boton secundario pequeno';
+    const v = saldo(CFG.eurc);
+    fila(iconoMoneda('EURC'), CFG.eurc.simbolo, cant(v, CFG.eurc.decimales, 2), v > 0n && est.euro ? `≈ ${dolares6((v * est.euro) / WAD)}` : null, b);
   }
   for (const x of TOKENS_GRIFO) {
-    const li = el('li');
     const e = estadoGrifo(x);
-    const izq = el('div');
-    const tienes = t('grifo.tienes', { x: cant(saldo(x), x.decimales, 4) });
-    izq.append(el('strong', null, x.simbolo), el('span', 'sub', tienes));
     let b;
     if (e.tipo === 'listo') b = boton(t('grifo.pedir', { n: nfMax(0).format(x.grifo) }), () => pedirGrifo([x]), { clase: 'secundario pequeno' });
     else if (e.tipo === 'espera') {
       b = boton(t('grifo.espera', { h: duracion(e.hasta - Date.now() / 1000) }), () => undefined, { clase: 'secundario pequeno', desactivado: true });
       b.title = fechaHora(e.hasta);
-    }
-    else b = boton(t('grifo.vacio'), () => undefined, { clase: 'secundario pequeno', desactivado: true });
-    li.append(izq, b);
-    lista.append(li);
+    } else b = boton(t('grifo.vacio'), () => undefined, { clase: 'secundario pequeno', desactivado: true });
+    const m = mercadoUsdDe(x);
+    const v = valorToken(x);
+    fila(icono(m?.accion ?? x.simbolo, catalogoDe(m?.accion)?.sector), x.simbolo, cant(saldo(x), x.decimales, 4), v > 0n ? dolares6(v) : null, b);
   }
   art.append(lista);
   const listos = TOKENS_GRIFO.filter((x) => estadoGrifo(x).tipo === 'listo');
@@ -2939,9 +3348,11 @@ function aplicarIdioma() {
 
 function arrancar() {
   caja('cartera-cab').addEventListener('click', () => {
-    caja('app')?.scrollIntoView({ behavior: 'smooth' });
+    irA('cartera');
     if (!est.usuario && !est.conectando) empezarConexion();
   });
+  window.addEventListener('hashchange', () => aplicarVista());
+  aplicarVista(Boolean(location.hash));
   caja('ventana').addEventListener('click', (e) => {
     if (e.target === caja('ventana')) cerrarVentana();
   });

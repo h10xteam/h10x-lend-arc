@@ -48,3 +48,10 @@ Pruebas sin red: `node scripts/pruebas-agente.mjs`.
 - `contracts/test/V04.t.sol` desplegaba Morpho y el IRM (0.8.19) importándolos en un fichero 0.8.27, y forge no puede
   compilar eso («Found incompatible versions»). Ahora los despliega por artefacto (`deployCode`), como el resto de
   pruebas en 0.8.27. Los contratos y el script no cambian.
+
+## v0.4.2
+
+- `verificar-contratos.mjs` lee también el envío de la v0.4 (`broadcast/V04Arc.s.sol`), así que verifica en Sourcify
+  EscudoH10X, las fuentes nuevas, los oráculos y las pre-liquidaciones de los mercados en EURC. Los que ya estaban
+  verificados se saltan.
+- `desplegar-v04.sh` enseña bien el número de pruebas que pasan.

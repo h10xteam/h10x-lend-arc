@@ -312,7 +312,7 @@ def main():
     tmp = SALIDA.with_suffix(".js.nuevo")
     tmp.write_text(texto, encoding="utf-8")
     os.replace(tmp, SALIDA)
-    print(f"OK: {SALIDA.relative_to(AQUI)} con {len(p['mercados'])} mercados, lente {p['lente']}, grifo {p['grifo']}, "
+    print(f"OK: {SALIDA.relative_to(AQUI)} con {len(p['mercados'])} mercados en USDC y {texto.count('-EURC\",')} en EURC, lente {p['lente']}, grifo {p['grifo']}, "
           f"{texto.count('iconos/')} iconos")
     return 0
 
