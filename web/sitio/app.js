@@ -81,6 +81,27 @@ const T = {
   en: {
     'nav.panel': 'Dashboard',
     'nav.saltar': 'Skip to content',
+    'nav.prestar': 'Lend',
+    'pv.titulo': 'Lend',
+    'pv.resumen': 'Lending overview',
+    'pv.nota': 'Lend USDC or EURC to the stock markets and earn the interest that borrowers pay. Each market is isolated: what you lend in one only backs loans against that stock.',
+    'pv.tuTotal': 'You lend',
+    'pv.apyMedio': 'Your average APY',
+    'pv.alAnio': 'Estimated interest per year',
+    'pv.total': 'Total lent in the markets',
+    'pv.mejor': 'Best supply APY',
+    'pv.libreTotal': 'Free liquidity',
+    'pv.todos': 'All',
+    'pv.garantia': 'Collateral: {s}',
+    'pv.depositado': 'Total lent',
+    'pv.libre': 'Free liquidity',
+    'pv.uso': 'Utilization',
+    'pv.tuyo': 'You lend',
+    'pv.prestar': 'Lend',
+    'pv.retirar': 'Withdraw',
+    'pv.riesgo': 'Risk: if a liquidation does not cover a loan, the loss falls on the lenders of that market. The H10X Oracle, the borrowing limit of each collateral group and the Dutch-auction liquidations are there to keep that from happening. Testnet: no real value.',
+    'err.cuentaWallet': 'The wallet does not recognise the connected account (it may have switched account or locked itself). Open the wallet, pick the connected account and try again; if it keeps happening, disconnect and connect again.',
+    'op.cuentaCambiada': 'The wallet switched to another account ({c}). Check the amounts and try again.',
     'pr.pestana': 'Lend',
     'pr.poner': 'Lend',
     'pr.quitar': 'Withdraw',
@@ -463,6 +484,27 @@ const T = {
   es: {
     'nav.panel': 'Panel',
     'nav.saltar': 'Ir al contenido',
+    'nav.prestar': 'Prestar',
+    'pv.titulo': 'Prestar',
+    'pv.resumen': 'Resumen para prestamistas',
+    'pv.nota': 'Presta USDC o EURC a los mercados de acciones y gana el interés que pagan quienes piden prestado. Cada mercado está aislado: lo que prestas en uno solo respalda préstamos contra esa acción.',
+    'pv.tuTotal': 'Prestas',
+    'pv.apyMedio': 'Tu APY medio',
+    'pv.alAnio': 'Interés estimado al año',
+    'pv.total': 'Total prestado en los mercados',
+    'pv.mejor': 'Mejor APY de depósito',
+    'pv.libreTotal': 'Liquidez libre',
+    'pv.todos': 'Todos',
+    'pv.garantia': 'Garantía: {s}',
+    'pv.depositado': 'Total prestado',
+    'pv.libre': 'Liquidez libre',
+    'pv.uso': 'Uso',
+    'pv.tuyo': 'Prestas',
+    'pv.prestar': 'Prestar',
+    'pv.retirar': 'Retirar',
+    'pv.riesgo': 'Riesgo: si una liquidación no cubre un préstamo, la pérdida la asumen quienes prestan en ese mercado. El oráculo H10X, el límite de cada grupo de garantía y las liquidaciones por subasta holandesa están para que no pase. Testnet: sin valor real.',
+    'err.cuentaWallet': 'La wallet no reconoce la cuenta conectada (puede que haya cambiado de cuenta o se haya bloqueado). Abre la wallet, elige la cuenta conectada y vuelve a intentarlo; si sigue pasando, desconecta y conecta otra vez.',
+    'op.cuentaCambiada': 'La wallet ha cambiado a otra cuenta ({c}). Revisa las cantidades y vuelve a intentarlo.',
     'pr.pestana': 'Prestar',
     'pr.poner': 'Prestar',
     'pr.quitar': 'Retirar',
@@ -1581,6 +1623,7 @@ async function desconectar(sinPedir = false) {
 function mensajeError(e) {
   const texto = e instanceof Error || e?.message ? String(e.message) : String(e ?? '');
   if (e?.code === 4001 || /reject|denied|cancel/i.test(texto)) return t('op.rechazada');
+  if (e?.code === 4100 || /must provide an? (permitted )?ethereum address|unauthorized/i.test(texto)) return t('err.cuentaWallet');
   return decodificarError(e?.datos || e?.data?.data || e?.data) || texto.slice(0, 160) || t('err.desconocido', { c: '?' });
 }
 
@@ -1640,12 +1683,39 @@ class FalloOperacion extends Error {
 }
 
 /** Ejecuta una serie de transacciones ({ que, to, data }) con la wallet, una tras otra, y refresca al acabar. */
+/** La cuenta que la wallet tiene ahora para esta web (con passkey y WalletConnect, la de la sesión). */
+async function cuentaActual() {
+  const prov = cartera.proveedor;
+  if (!prov || prov.esPasskey || prov.esWalletConnect) return cartera.cuenta;
+  let l = await prov.request({ method: 'eth_accounts' }).catch(() => []);
+  if (!l?.length) l = await prov.request({ method: 'eth_requestAccounts' });
+  return l?.[0] ? String(l[0]).toLowerCase() : cartera.cuenta;
+}
+
+/** MetaMask en el móvil a veces pierde el permiso de la web y rechaza la cuenta («must provide an Ethereum
+ * address»): se vuelve a pedir el permiso para que el siguiente intento salga. */
+function repararPermiso(e) {
+  const prov = cartera.proveedor;
+  if (!prov || prov.esPasskey || prov.esWalletConnect) return;
+  if (e?.code !== 4100 && !/must provide an? (permitted )?ethereum address|unauthorized/i.test(String(e?.message ?? ''))) return;
+  prov
+    .request({ method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] })
+    .catch(() => prov.request({ method: 'eth_requestAccounts' }))
+    .catch(() => undefined);
+}
+
 async function operar(pasos, resumen) {
   if (est.operando) return;
   est.operando = true;
   let ultima = null;
   try {
     if (cartera.chainId !== CADENA_HEX) await cambiarRed();
+    const ahora = await cuentaActual();
+    if (ahora && ahora !== cartera.cuenta) {
+      cartera.cuenta = ahora;
+      actualizarUsuario();
+      throw new Error(t('op.cuentaCambiada', { c: corta(ahora) }));
+    }
     // v0.4: con passkey, todos los pasos van en una sola user operation (una confirmación, gas patrocinado).
     if (cartera.proveedor.enviarLote && pasos.length > 1) {
       const tx = { from: cartera.cuenta, to: pasos[0].to, data: pasos[0].data, value: '0x0' };
@@ -1685,6 +1755,7 @@ async function operar(pasos, resumen) {
   } catch (e) {
     est.op = { tipo: 'error', texto: t('op.error', { m: e instanceof FalloOperacion ? e.message : mensajeError(e) }), idTx: e instanceof FalloOperacion ? e.idTx : null };
     if (e instanceof FalloOperacion && e.idTx) anotarActividad(resumen, e.idTx, false);
+    else repararPermiso(e);
   }
   est.operando = false;
   pintarApp();
@@ -2375,13 +2446,14 @@ function pintarApp(forzar = true) {
   pintarToast();
   // Las tarjetas de mercados enseñan la posición del usuario en sus detalles: se repintan con el panel.
   pintarMercados();
+  pintarPrestamistas();
   pintarGuia();
   pintarPuente(forzar);
   pintarCartera(forzar);
 }
 
 /* VISTAS (v0.5): Inicio · Mercados · Mi cartera · Puente, con el #hash de la dirección */
-const VISTAS = ['inicio', 'mercados', 'cartera', 'puente'];
+const VISTAS = ['inicio', 'mercados', 'prestar', 'cartera', 'puente'];
 // Anclas de antes y secciones de dentro de una vista: abren su vista y bajan hasta ellas.
 const ANCLAS = { app: 'cartera', como: 'inicio', pruebas: 'inicio', pronto: 'inicio', oraculo: 'mercados', subastas: 'mercados' };
 let vista = 'inicio';
@@ -2514,6 +2586,119 @@ function pintarGuia() {
     art.append(fin);
   }
   nodo.append(art);
+}
+
+/* PRESTAR (v0.5.2): la vista del prestamista, con todos los mercados por APY de depósito */
+function pintarPrestamistas() {
+  const co = caja('prestar-contenido');
+  if (!co) return;
+  vaciar(co);
+  if (!est.mercados.size) {
+    co.append(el('p', est.error ? 'error' : 'cargando', est.error ? t('comun.error') : t('nav.cargando')));
+    return;
+  }
+  const filtro = est.filtroPrestar || 'todos';
+  const filas = CFG.mercados
+    .map((m) => ({ m, d: est.mercados.get(m.valor), n: numeros(m) }))
+    .filter(({ d }) => d);
+
+  // Resumen: lo tuyo si estás conectado; si no, lo del protocolo
+  const res = el('div', 'mk-resumen');
+  const cab = el('div', 'mk-resumen-cab');
+  cab.append(el('h3', null, t('pv.resumen')), el('span', 'sub', t('mk.cuenta', { n: filas.length })));
+  const cifras = el('div', 'mk-cifras');
+  const cifraMk = (clave, valor) => {
+    const c = el('div', 'mk-cifra');
+    c.append(el('span', 'sub', t(clave)), el('strong', null, valor));
+    return c;
+  };
+  let total = 0n;
+  let libre = 0n;
+  let mejor = 0;
+  let tuyo = 0n;
+  let alAnio = 0;
+  for (const { m, d, n } of filas) {
+    total += aUsd(d.depositado, m);
+    libre += aUsd(n.libre, m);
+    mejor = Math.max(mejor, apyDeposito(d));
+    const mio = aUsd(n.prestado, m);
+    tuyo += mio;
+    alAnio += (Number(mio) / 1e6) * (apyDeposito(d) / 100);
+  }
+  if (est.usuario && tuyo > 0n) {
+    cifras.append(
+      cifraMk('pv.tuTotal', dolares6(tuyo)),
+      cifraMk('pv.apyMedio', pctNum((alAnio / (Number(tuyo) / 1e6)) * 100)),
+      cifraMk('pv.alAnio', `$${nf(2).format(alAnio)}`),
+    );
+  } else {
+    cifras.append(cifraMk('pv.total', dolares(total)), cifraMk('pv.mejor', pctNum(mejor)), cifraMk('pv.libreTotal', dolares(libre)));
+  }
+  res.append(cab, cifras);
+  co.append(res);
+
+  // Filtro por moneda prestada
+  const monedas = [...new Set(CFG.mercados.map((m) => m.prestamo.simbolo))];
+  if (monedas.length > 1) {
+    const chips = el('div', 'chips');
+    for (const k of ['todos', ...monedas]) {
+      const b = el('button', `chip${filtro === k ? ' activo' : ''}`, k === 'todos' ? t('pv.todos') : k);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        est.filtroPrestar = k;
+        pintarPrestamistas();
+      });
+      chips.append(b);
+    }
+    co.append(chips);
+  }
+
+  const lista = el('div', 'pv-lista');
+  const visibles = filas.filter(({ m }) => filtro === 'todos' || m.prestamo.simbolo === filtro);
+  // Primero donde ya prestas; luego por APY de depósito y por liquidez.
+  visibles.sort((a, b) => (b.n.prestado > 0n) - (a.n.prestado > 0n) || apyDeposito(b.d) - apyDeposito(a.d) || Number(b.d.depositado - a.d.depositado));
+  for (const { m, d, n } of visibles) lista.append(tarjetaPrestamista(m, d, n));
+  co.append(lista);
+  co.append(el('p', 'sub pv-riesgo', t('pv.riesgo')));
+}
+
+function tarjetaPrestamista(m, d, n) {
+  const p = m.prestamo;
+  const c = catalogoDe(m.accion);
+  const art = el('article', 'pv-tarjeta');
+  art.dataset.valor = m.valor;
+  const cab = el('div', 'mk-cab');
+  const tit = el('div', 'mk-titulo');
+  tit.append(el('strong', null, `${p.simbolo} · ${c?.nombre || m.nombre}`), el('span', 'sub', t('pv.garantia', { s: m.garantia.simbolo })));
+  const apy = el('div', 'mk-precio');
+  apy.append(el('strong', 'pv-apy', pctNum(apyDeposito(d))), el('span', 'sub', 'APY'));
+  cab.append(icono(m.accion, c?.sector), tit, apy);
+  art.append(cab);
+  const uso = usoDe(d) * 100;
+  const barra = el('div', 'uso-barra');
+  barra.setAttribute('aria-hidden', 'true');
+  const relleno = el('span');
+  relleno.style.width = `${Math.min(100, Math.max(uso > 0 ? 2 : 0, uso))}%`;
+  barra.append(relleno);
+  const datos = el('div', 'pv-datos');
+  const dato = (clave, valor) => {
+    const x = el('div');
+    x.append(el('span', 'sub', t(clave)), el('strong', null, valor));
+    return x;
+  };
+  datos.append(
+    dato('pv.depositado', `${cant(d.depositado, p.decimales, 2)} ${p.simbolo}`),
+    dato('pv.libre', `${cant(n.libre, p.decimales, 2)} ${p.simbolo}`),
+    dato('pv.uso', pctNum(uso)),
+  );
+  if (est.usuario && n.prestado > 0n) datos.append(dato('pv.tuyo', `${cant(n.prestado, p.decimales, 2)} ${p.simbolo}`));
+  art.append(datos, barra);
+  const acc = el('div', 'acciones');
+  const ir = (modo) => (est.usuario ? abrirVentana(m, 'prestar', { modoPrestar: modo }) : empezarConexion());
+  acc.append(boton(t('pv.prestar'), () => ir('poner'), { clase: 'pequeno' }));
+  if (est.usuario && n.prestado > 0n) acc.append(boton(t('pv.retirar'), () => ir('quitar'), { clase: 'secundario pequeno' }));
+  art.append(acc);
+  return art;
 }
 
 /* PUENTE (v0.5): la tarjeta de CCTP en su propia vista */
@@ -3261,8 +3446,8 @@ function campo(clave, marcador) {
 
 const PESTANAS = ['depositar', 'retirar', 'pedir', 'devolver', 'proteccion', ...(CFG.escudo ? ['escudo'] : []), 'prestar'];
 
-function abrirVentana(m, pestana) {
-  est.ventana = { valor: m.valor, pestana };
+function abrirVentana(m, pestana, extra = {}) {
+  est.ventana = { valor: m.valor, pestana, ...extra };
   est.op = null;
   pintarApp();
   actualizarSodax();

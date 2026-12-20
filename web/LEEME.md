@@ -112,3 +112,11 @@ Hecho por H10X team. Prototipo en testnet, revisado por el equipo.
 - «Mi cartera» enseña lo que prestas en cada mercado, con su APY, y lo suma al valor total.
 - Vista previa sin precio (mercado aún sin el primer precio): «—» en salud y LTV, en vez de 0,00.
 - La pestaña activa de la ventana se desplaza a la vista en el móvil.
+
+## v0.5.2
+
+- Vista propia **Prestar** (quinta pestaña): resumen para prestamistas (lo que prestas, tu APY medio e interés
+  estimado al año; sin cuenta, el total del protocolo), filtro USDC/EURC y una tarjeta por mercado con APY de depósito,
+  total prestado, liquidez libre, uso y lo tuyo, con «Prestar» y «Retirar». Primero los mercados donde ya prestas.
+- Antes de enviar, la web pregunta a la wallet qué cuenta tiene ahora (`eth_accounts`; si no hay, la pide). Si la
+  wallet del móvil perdió el permiso («must provide an Ethereum address»), lo explica y vuelve a pedir el permiso.

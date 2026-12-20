@@ -267,6 +267,7 @@ const WALLET = `(() => {
           window.__redAnadida = params[0]; chainId = params[0].chainId; emitir('chainChanged', chainId); return null;
         case 'eth_sendTransaction':
           if (window.__rechazar) { const e = new Error('User rejected the request.'); e.code = 4001; throw e; }
+          if (window.__sinPermiso) { window.__sinPermiso = false; const e = new Error('Invalid parameters: must provide an Ethereum address.'); e.code = -32602; throw e; }
           window.__txs = (window.__txs || 0) + 1;
           return window.__enviarTx(params[0]);
         case 'wallet_revokePermissions': return null;
@@ -402,7 +403,7 @@ async function esperarTexto(page, t, ms = 15_000) {
   assert.match(oraculos, /TSLA[\s\S]*Market closed: no recent prices/);
   await page.locator('#lista-subastas li').first().waitFor();
   assert.match(await texto(page, '#lista-subastas'), /tAAPL\/USDC: auction after a sharp drop; the winner accepted a 2\.00% bonus/);
-  assert.match(await texto(page, '.mk-resumen'), new RegExp(`${CFG.mercados.length} isolated markets on Arc testnet`));
+  assert.match(await texto(page, '#mk-resumen'), new RegExp(`${CFG.mercados.length} isolated markets on Arc testnet`));
   // Sin wallet en el navegador (Safari del móvil): passkey (v0.4) o WalletConnect, sin salir de la página.
   await page.locator('#cartera-cab').click();
   await esperarTexto(page, 'Choose your wallet:');
@@ -565,6 +566,11 @@ await ventana.locator('input.campo').fill('1');
 await ventana.locator('.acciones').getByRole('button', { name: 'Deposit' }).click();
 await esperarTexto(page, 'You rejected it in the wallet.');
 await page.evaluate(() => (window.__rechazar = false));
+// MetaMask del móvil sin permiso para la web: se explica y se vuelve a pedir el permiso
+await page.evaluate(() => (window.__sinPermiso = true));
+await ventana.locator('.acciones').getByRole('button', { name: 'Deposit' }).click();
+await esperarTexto(page, 'The wallet does not recognise the connected account');
+await page.waitForFunction(() => window.__llamadasWallet.includes('wallet_requestPermissions'));
 console.log('✓ rechazo en la wallet: se explica');
 
 // Devolver todo
@@ -637,14 +643,24 @@ await esperarTexto(page, 'Done: lend 10 USDC.');
   assert.equal(sup.data, '0xa99aad89' + D(CFG.prestamo.evm) + D(m0.garantia.evm) + D(m0.oraculo.evm) + D(CFG.irm) + W(m0.lltv) + W(10_000_000n) + W(0) + D(CUENTA) + W(288) + W(0));
 }
 assert.match(await page.locator('.posiciones').textContent(), /You lend\s*10 USDC/);
-await ventana.locator('.segmentos').getByRole('button', { name: 'Withdraw' }).click();
+// v0.5.2: la vista «Prestar», con lo tuyo arriba y la tarjeta de NVDA primero (donde ya prestas)
+await page.keyboard.press('Escape');
+await ir(page, 'prestar');
+await page.locator('.pv-tarjeta').first().waitFor();
+assert.equal(await page.locator('.pv-tarjeta').count(), CFG.mercados.length);
+assert.match(await texto(page, '#prestar-contenido .mk-resumen'), /You lend\s*\$10\.00/);
+assert.equal(await page.locator('.pv-tarjeta').first().getAttribute('data-valor'), 'NVDA');
+await page.locator('#prestar-contenido .chips').getByRole('button', { name: 'EURC' }).click();
+assert.equal(await page.locator('.pv-tarjeta').count(), CFG.mercados.filter((m) => m.prestamo.simbolo === 'EURC').length);
+await page.locator('#prestar-contenido .chips').getByRole('button', { name: 'All' }).click();
+await page.locator('.pv-tarjeta[data-valor="NVDA"]').getByRole('button', { name: 'Withdraw' }).click();
 await esperarTexto(page, 'You lend 10 USDC in this market.');
 await ventana.getByRole('button', { name: 'Withdraw all' }).click();
 await esperarTexto(page, 'Done: withdraw 10 USDC you lent.');
 assert.equal(st.enviadas.at(-1).data, '0x5c2bea49' + D(CFG.prestamo.evm) + D(m0.garantia.evm) + D(m0.oraculo.evm) + D(CFG.irm) + W(m0.lltv) + W(0) + W(10_000_000n * 1_000_000n) + D(CUENTA) + D(CUENTA));
 assert.equal(st.pos[0].suministro, 0n);
 await page.keyboard.press('Escape');
-console.log('✓ prestar: approve exacto y supply(mp, 10 USDC, 0, cuenta, ""), en «Mi cartera», y withdraw de todo por participaciones');
+console.log('✓ prestar: approve exacto y supply(mp, 10 USDC, 0, cuenta, ""), en «Mi cartera» y en la vista «Prestar», y withdraw de todo por participaciones');
 
 // v0.4: CCTP, enviar desde Arc a Base Sepolia (con Forwarding Service)
 await ir(page, 'puente');
@@ -745,13 +761,14 @@ await ctx.close();
   assert.equal(await pm.locator('.nav-movil a.activa').getAttribute('data-vista-link'), 'cartera');
   await pm.screenshot({ path: `${CAPTURAS}/4-movil-cartera.png` });
   const anchos = {};
-  for (const v of ['inicio', 'mercados', 'puente', 'cartera']) {
+  for (const v of ['inicio', 'mercados', 'prestar', 'puente', 'cartera']) {
     await ir(pm, v);
     await pm.waitForTimeout(300);
     anchos[v] = await pm.evaluate(() => document.documentElement.scrollWidth);
     if (v === 'inicio') await pm.screenshot({ path: `${CAPTURAS}/5-movil-guia.png` });
     if (v === 'mercados') await pm.screenshot({ path: `${CAPTURAS}/6-movil-mercados.png` });
     if (v === 'puente') await pm.screenshot({ path: `${CAPTURAS}/7-movil-puente.png` });
+    if (v === 'prestar') await pm.screenshot({ path: `${CAPTURAS}/10-movil-prestar-vista.png` });
   }
   await pm.locator('.tarjeta.grifo').scrollIntoViewIfNeeded();
   await pm.screenshot({ path: `${CAPTURAS}/8-movil-tokens.png` });
@@ -768,7 +785,7 @@ await ctx.close();
   for (const [v, a] of Object.entries(anchos)) assert.ok(a <= 390, `${v} se sale de la pantalla: ${a}px`);
   assert.deepEqual(await pm.evaluate(() => window.__csp), []);
   await ctxM.close();
-  console.log('✓ móvil (390 px): barra de abajo con las 4 vistas, sin desbordar en ninguna y sin bloqueos de la CSP');
+  console.log('✓ móvil (390 px): barra de abajo con las 5 vistas, sin desbordar en ninguna y sin bloqueos de la CSP');
 }
 
 await navegador.close();

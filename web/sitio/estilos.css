@@ -472,6 +472,7 @@ body[data-vista] main > section[data-vista] { display: none; }
 body[data-vista="inicio"] main > section[data-vista="inicio"],
 body[data-vista="mercados"] main > section[data-vista="mercados"],
 body[data-vista="cartera"] main > section[data-vista="cartera"],
+body[data-vista="prestar"] main > section[data-vista="prestar"],
 body[data-vista="puente"] main > section[data-vista="puente"] { display: block; }
 body[data-vista] main > section:not(.portada) { padding-top: 32px; }
 main:focus { outline: none; }
@@ -541,7 +542,7 @@ p.cadenas { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-it
 /* Barra de abajo en el móvil (como una app) */
 @media (max-width: 900px) {
   .nav-movil {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
     background: rgba(6, 8, 7, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
@@ -567,3 +568,17 @@ p.cadenas { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-it
 
 /* v0.5.1: prestar */
 .mk-acciones .mk-prestar { grid-column: 1 / -1; }
+
+/* v0.5.2: vista «Prestar» */
+#prestar-contenido { display: flex; flex-direction: column; gap: 14px; }
+.pv-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.pv-tarjeta { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pv-tarjeta .mk-titulo strong { white-space: normal; }
+.pv-apy { color: var(--mint); font-family: var(--display); font-size: 20px !important; font-weight: 650; }
+.pv-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pv-datos > div { display: flex; flex-direction: column; min-width: 0; }
+.pv-datos strong { font-variant-numeric: tabular-nums; font-size: 14.5px; overflow-wrap: anywhere; }
+.pv-datos .sub { font-size: 12px; }
+.pv-tarjeta .acciones { margin: 0; }
+.pv-riesgo { max-width: 760px; }
+@media (max-width: 900px) { .pv-lista { grid-template-columns: 1fr; } .nav-movil a { font-size: 11px; } }
