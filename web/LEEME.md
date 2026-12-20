@@ -103,3 +103,12 @@ Hecho por H10X team. Prototipo en testnet, revisado por el equipo.
   auto-devolución; tus tokens con icono, saldo, valor en dólares y grifo; actividad reciente de este navegador.
 - Pulido: iconos en posiciones y tokens, estados vacíos con siguiente paso, y en el móvil la portada se acorta al
   conectar la cuenta.
+
+## v0.5.1
+
+- **Prestar USDC (o EURC)**: pestaña «Prestar» en cada mercado y botón «Prestar USDC» en su tarjeta. Prestar es
+  `approve` exacto y `supply` de Morpho; retirar es `withdraw` por cantidad o, con «Retirar todo», por participaciones
+  (sin restos), con el tope de la liquidez libre. Con USDC deja 0,5 en la wallet para el gas (no con passkey).
+- «Mi cartera» enseña lo que prestas en cada mercado, con su APY, y lo suma al valor total.
+- Vista previa sin precio (mercado aún sin el primer precio): «—» en salud y LTV, en vez de 0,00.
+- La pestaña activa de la ventana se desplaza a la vista en el móvil.

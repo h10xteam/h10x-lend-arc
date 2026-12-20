@@ -97,7 +97,7 @@ function lente(sel, args) {
   }
   if (sel === '0x2832fb9c') {
     assert.equal(dirDe(args[1]), CUENTA);
-    return st.pos.flatMap((p) => [0n, p.partes, p.garantia, p.autorizado ? 1n : 0n]);
+    return st.pos.flatMap((p) => [p.suministro ?? 0n, p.partes, p.garantia, p.autorizado ? 1n : 0n]);
   }
   if (sel === '0x4550ebe7') {
     const n = Number(args[3]);
@@ -189,6 +189,15 @@ function enviar(tx) {
     st.mercado[k].borrow -= activos;
     st.mercado[k].borrowShares -= partes;
     st.usdc -= activos;
+  } else if (to === CFG.morpho.evm && (sel === '0xa99aad89' || sel === '0x5c2bea49')) {
+    // v0.5.1: supply (prestar) y withdraw (retirar lo prestado), a 10^6 participaciones por unidad
+    const k = CFG.mercados.findIndex((m) => m.prestamo.evm === dirDe(a[0]) && m.garantia.evm === dirDe(a[1]) && m.oraculo.evm === dirDe(a[2]));
+    const partes = a[6] > 0n ? a[6] : a[5] * 1_000_000n;
+    const activos = partes / 1_000_000n;
+    const signo = sel === '0xa99aad89' ? 1n : -1n;
+    st.pos[k].suministro = (st.pos[k].suministro ?? 0n) + signo * partes;
+    st.mercado[k].supply += signo * activos;
+    if (dirDe(a[0]) === CFG.prestamo.evm) st.usdc -= signo * activos;
   } else if (to === CFG.morpho.evm && sel === '0xeecea000') {
     const k = CFG.mercados.findIndex((m) => m.preliq.evm === dirDe(a[0]));
     st.pos[k].autorizado = a[1] === 1n;
@@ -612,6 +621,31 @@ assert.equal(st.enviadas.at(-1).data, '0x98435762' + D(CFG.prestamo.evm) + D(m0.
 await page.keyboard.press('Escape');
 console.log('✓ escudo: approve exacto a EscudoH10X, depositar(mp, 10 USDC, 1,15, 1,40) y retirar todo');
 
+// v0.5.1: prestar 10 USDC en NVDA/USDC y retirarlo todo por participaciones
+if (!(await tarjeta.getByRole('button', { name: 'Lend USDC' }).isVisible())) await tarjeta.locator('.mk-ver').click();
+await tarjeta.getByRole('button', { name: 'Lend USDC' }).click();
+await esperarTexto(page, 'Lend USDC to this market');
+await ventana.locator('input.campo').fill('10');
+assert.match(await ventana.locator('#resumen-op').innerText(), /You lend\s*0 USDC\s*→\s*10 USDC/);
+await ventana.locator('.acciones').getByRole('button', { name: 'Lend USDC' }).click();
+await esperarTexto(page, 'Done: lend 10 USDC.');
+{
+  const [ap, sup] = st.enviadas.slice(-2);
+  assert.equal(ap.to, CFG.prestamo.evm);
+  assert.equal(ap.data, '0x095ea7b3' + D(CFG.morpho.evm) + W(10_000_000n));
+  assert.equal(sup.to, CFG.morpho.evm);
+  assert.equal(sup.data, '0xa99aad89' + D(CFG.prestamo.evm) + D(m0.garantia.evm) + D(m0.oraculo.evm) + D(CFG.irm) + W(m0.lltv) + W(10_000_000n) + W(0) + D(CUENTA) + W(288) + W(0));
+}
+assert.match(await page.locator('.posiciones').textContent(), /You lend\s*10 USDC/);
+await ventana.locator('.segmentos').getByRole('button', { name: 'Withdraw' }).click();
+await esperarTexto(page, 'You lend 10 USDC in this market.');
+await ventana.getByRole('button', { name: 'Withdraw all' }).click();
+await esperarTexto(page, 'Done: withdraw 10 USDC you lent.');
+assert.equal(st.enviadas.at(-1).data, '0x5c2bea49' + D(CFG.prestamo.evm) + D(m0.garantia.evm) + D(m0.oraculo.evm) + D(CFG.irm) + W(m0.lltv) + W(0) + W(10_000_000n * 1_000_000n) + D(CUENTA) + D(CUENTA));
+assert.equal(st.pos[0].suministro, 0n);
+await page.keyboard.press('Escape');
+console.log('✓ prestar: approve exacto y supply(mp, 10 USDC, 0, cuenta, ""), en «Mi cartera», y withdraw de todo por participaciones');
+
 // v0.4: CCTP, enviar desde Arc a Base Sepolia (con Forwarding Service)
 await ir(page, 'puente');
 const puente = page.locator('.tarjeta', { has: page.locator('h3', { hasText: 'Move USDC between chains' }) });
@@ -721,6 +755,13 @@ await ctx.close();
   }
   await pm.locator('.tarjeta.grifo').scrollIntoViewIfNeeded();
   await pm.screenshot({ path: `${CAPTURAS}/8-movil-tokens.png` });
+  await ir(pm, 'mercados');
+  const tm = pm.locator('.mk-tarjeta[data-valor="NVDA"]');
+  if (!(await tm.getByRole('button', { name: 'Lend USDC' }).isVisible())) await tm.locator('.mk-ver').click();
+  await tm.getByRole('button', { name: 'Lend USDC' }).click();
+  await pm.locator('#ventana .ventana input.campo').fill('10');
+  await pm.screenshot({ path: `${CAPTURAS}/9-movil-prestar.png` });
+  await pm.keyboard.press('Escape');
   // La barra de abajo no tapa el último botón de la página.
   const barra = await pm.locator('.nav-movil').boundingBox();
   assert.ok(barra.height < 90, `barra de abajo demasiado alta: ${barra.height}`);

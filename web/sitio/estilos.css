@@ -564,3 +564,6 @@ p.cadenas { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-it
   .guia { padding: 14px; border-radius: 14px; }
   .posicion-datos { gap: 8px 12px; }
 }
+
+/* v0.5.1: prestar */
+.mk-acciones .mk-prestar { grid-column: 1 / -1; }

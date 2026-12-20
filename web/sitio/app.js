@@ -25,6 +25,8 @@ const SEL = {
   withdrawCollateral: '0x8720316d', // withdrawCollateral((…),uint256,address,address)
   borrow: '0x50d8cd4b', // borrow((…),uint256,uint256,address,address)
   repay: '0x20b76e81', // repay((…),uint256,uint256,address,bytes)
+  supply: '0xa99aad89', // supply((…),uint256,uint256,address,bytes)
+  withdraw: '0x5c2bea49', // withdraw((…),uint256,uint256,address,address)
   setAuthorization: '0xeecea000', // setAuthorization(address,bool)
   pedir: '0xde42e1ac', // GrifoPorToken.pedir(address)
   pedirVarios: '0xdba89d1c', // GrifoPorToken.pedirVarios(address[])
@@ -79,6 +81,26 @@ const T = {
   en: {
     'nav.panel': 'Dashboard',
     'nav.saltar': 'Skip to content',
+    'pr.pestana': 'Lend',
+    'pr.poner': 'Lend',
+    'pr.quitar': 'Withdraw',
+    'pr.boton': 'Lend {s}',
+    'pr.botonQuitar': 'Withdraw {s}',
+    'pr.botonTodo': 'Withdraw all',
+    'pr.texto': 'Lend {s} to this market and earn the interest that borrowers pay. You can withdraw it whenever the market has free liquidity.',
+    'pr.tuyo': 'You lend {x} {s} in this market.',
+    'pr.enWallet': 'In your wallet: {x} {s}',
+    'pr.apy': 'Supply APY (now)',
+    'pr.uso': 'Market utilization',
+    'pr.tuPrestamo': 'You lend',
+    'pr.libre': 'Free liquidity',
+    'pr.gas': 'It keeps 0.5 USDC in your wallet for network fees.',
+    'q.prestar': 'lend {x} {s}',
+    'q.retirarPrestamo': 'withdraw {x} {s} you lent',
+    'v.prestadoMax': 'Right now you can withdraw at most {x} {s} (what you lend, capped by the free liquidity of the market).',
+    'mk.prestar': 'Lend {s}',
+    'pos.prestado': 'You lend',
+    'pos.prestarBoton': 'Lend',
     'nav.inicio': 'Home',
     'nav.cartera': 'My wallet',
     'nav.puente': 'Bridge',
@@ -87,7 +109,7 @@ const T = {
     'cartera.tipoPasskey': 'Passkey account · Circle Modular Wallets',
     'cartera.tipoWc': 'WalletConnect · {w}',
     'cartera.total': 'Total value',
-    'cartera.desglose': 'Wallet {a} · Collateral {b} · Debt {c}',
+    'cartera.desglose': 'Wallet {a} · Collateral {b} · Lent {d} · Debt {c}',
     'cartera.tienesValor': 'You have {x} · {v}',
     'puente.titulo': 'Bridge',
     'puente.nota': 'Bring USDC to Arc from other testnets, or send it out, with Circle CCTP. Native USDC is burned on one chain and minted on the other: no wrapped tokens.',
@@ -441,6 +463,26 @@ const T = {
   es: {
     'nav.panel': 'Panel',
     'nav.saltar': 'Ir al contenido',
+    'pr.pestana': 'Prestar',
+    'pr.poner': 'Prestar',
+    'pr.quitar': 'Retirar',
+    'pr.boton': 'Prestar {s}',
+    'pr.botonQuitar': 'Retirar {s}',
+    'pr.botonTodo': 'Retirar todo',
+    'pr.texto': 'Presta {s} a este mercado y gana el interés que pagan quienes piden prestado. Puedes retirarlo cuando el mercado tenga liquidez libre.',
+    'pr.tuyo': 'Prestas {x} {s} en este mercado.',
+    'pr.enWallet': 'En tu wallet: {x} {s}',
+    'pr.apy': 'APY de depósito (ahora)',
+    'pr.uso': 'Uso del mercado',
+    'pr.tuPrestamo': 'Prestas',
+    'pr.libre': 'Liquidez libre',
+    'pr.gas': 'Deja 0,5 USDC en tu wallet para las comisiones de la red.',
+    'q.prestar': 'prestar {x} {s}',
+    'q.retirarPrestamo': 'retirar {x} {s} prestados',
+    'v.prestadoMax': 'Ahora puedes retirar como mucho {x} {s} (lo que prestas, con el tope de la liquidez libre del mercado).',
+    'mk.prestar': 'Prestar {s}',
+    'pos.prestado': 'Prestas',
+    'pos.prestarBoton': 'Prestar',
     'nav.inicio': 'Inicio',
     'nav.cartera': 'Mi cartera',
     'nav.puente': 'Puente',
@@ -449,7 +491,7 @@ const T = {
     'cartera.tipoPasskey': 'Cuenta con passkey · Circle Modular Wallets',
     'cartera.tipoWc': 'WalletConnect · {w}',
     'cartera.total': 'Valor total',
-    'cartera.desglose': 'Wallet {a} · Garantía {b} · Deuda {c}',
+    'cartera.desglose': 'Wallet {a} · Garantía {b} · Prestado {d} · Deuda {c}',
     'cartera.tienesValor': 'Tienes {x} · {v}',
     'puente.titulo': 'Puente',
     'puente.nota': 'Trae USDC a Arc desde otras testnets, o envíalo fuera, con Circle CCTP. El USDC nativo se quema en una cadena y se emite en la otra: sin tokens envueltos.',
@@ -1007,7 +1049,7 @@ async function leerLente() {
   CFG.mercados.forEach((m, k) => {
     const o = k * CAMPOS.mercado;
     const x = (i) => d[o + i];
-    mercados.set(m.valor, { depositado: x(0), prestado: x(2), partesPrestadas: x(3), comision: x(5), tasa: x(4) > 0n ? x(6) : null });
+    mercados.set(m.valor, { depositado: x(0), partesDepositadas: x(1), prestado: x(2), partesPrestadas: x(3), comision: x(5), tasa: x(4) > 0n ? x(6) : null });
     if (x(7) !== 1n) return; // el oráculo no responde: el mercado se ve cerrado
     oraculos.set(m.valor, {
       precio: x(8),
@@ -1036,7 +1078,7 @@ async function leerPosiciones(evm, lista) {
   const datos = SEL.lentePosiciones + dirPalabra(CFG.morpho.evm) + dirPalabra(evm) + palabraHex(128) + palabraHex(128 + 32 * (n + 1)) + listaAbi(ids) + listaAbi(preliqs);
   const d = listaDe(await llamar(CFG.lente.evm, datos));
   if (!d || d.length !== n * CAMPOS.posicion) throw new Error('posiciones');
-  return lista.map((_, k) => ({ partes: d[k * 4 + 1], garantia: d[k * 4 + 2], autorizado: d[k * 4 + 3] === 1n }));
+  return lista.map((_, k) => ({ depositoPartes: d[k * 4], partes: d[k * 4 + 1], garantia: d[k * 4 + 2], autorizado: d[k * 4 + 3] === 1n }));
 }
 
 /** Lente.grifo(grifo, cuenta, tokens): por token, cuándo puede volver a pedir y lo que le queda al grifo. */
@@ -1073,6 +1115,12 @@ function lifPct(lltv) {
 }
 
 /** Deuda en activos a partir de participaciones, redondeando hacia arriba como Morpho (SharesMathLib). */
+/** Lo que vale lo prestado (participaciones de depósito de Morpho, redondeando hacia abajo, como withdraw). */
+function prestadoDe(partes, mercado) {
+  if (!partes || !mercado) return 0n;
+  return (partes * (mercado.depositado + 1n)) / ((mercado.partesDepositadas ?? 0n) + 1_000_000n);
+}
+
 function deudaDe(partes, mercado) {
   if (!partes || !mercado) return 0n;
   const num = partes * (mercado.prestado + 1n);
@@ -1321,7 +1369,7 @@ async function actualizarUsuario() {
     const posiciones = new Map();
     const autorizado = new Map();
     CFG.mercados.forEach((m, k) => {
-      posiciones.set(m.valor, { partes: pos[k].partes, garantia: pos[k].garantia });
+      posiciones.set(m.valor, { partes: pos[k].partes, garantia: pos[k].garantia, depositoPartes: pos[k].depositoPartes });
       autorizado.set(m.valor, pos[k].autorizado);
     });
     const enRetirados = [];
@@ -1694,6 +1742,7 @@ function numeros(m) {
   return {
     pos,
     deuda,
+    prestado: prestadoDe(pos.depositoPartes, mercado),
     precio,
     referencia,
     estado,
@@ -1784,6 +1833,130 @@ function devolver(m, todo) {
     ];
   }
   operar(pasos, resumen);
+}
+
+/** USDC que se puede prestar: en Arc el USDC paga el gas, así que se dejan 0,5 USDC (no con passkey: lo paga Circle). */
+function maxPrestable(p) {
+  const s = saldo(p);
+  if (p.evm !== CFG.prestamo.evm || cartera.proveedor?.esPasskey) return s;
+  return s > 500_000n ? s - 500_000n : 0n;
+}
+
+function prestarPoner(m) {
+  const p = m.prestamo;
+  const x = leerCampo(`s-${m.valor}`, p.decimales);
+  if (!x) return avisar(t('v.cantidad'));
+  if (x > maxPrestable(p)) return avisar(t('v.saldo', { s: p.simbolo }));
+  const resumen = t('q.prestar', { x: cant(x, p.decimales, 2), s: p.simbolo });
+  operar(
+    [
+      { que: t('q.aprobar', { x: cant(x, p.decimales, 2), s: p.simbolo }), to: p.evm, data: datosAprobar(x) },
+      // supply(marketParams, assets, shares, onBehalf, data): cabecera de 9 palabras y luego los bytes vacíos.
+      { que: resumen, to: CFG.morpho.evm, data: SEL.supply + mpDe(m) + palabraHex(x) + palabraHex(0) + yo() + palabraHex(32 * 9) + BYTES_VACIOS },
+    ],
+    resumen,
+  );
+}
+
+function prestarQuitar(m, todo) {
+  const p = m.prestamo;
+  const n = numeros(m);
+  const max = n.prestado < n.libre ? n.prestado : n.libre;
+  if (n.prestado === 0n) return avisar(t('v.prestadoMax', { x: '0', s: p.simbolo }));
+  let x;
+  let data;
+  if (todo) {
+    // Todo, por participaciones (sin restos), si el mercado tiene liquidez libre para ello.
+    if (n.prestado > n.libre) return avisar(t('v.prestadoMax', { x: cant(max, p.decimales, 2), s: p.simbolo }));
+    x = n.prestado;
+    data = SEL.withdraw + mpDe(m) + palabraHex(0) + palabraHex(n.pos.depositoPartes) + yo() + yo();
+  } else {
+    x = leerCampo(`s-${m.valor}`, p.decimales);
+    if (!x) return avisar(t('v.cantidad'));
+    if (x > max) return avisar(t('v.prestadoMax', { x: cant(max, p.decimales, 2), s: p.simbolo }));
+    data = SEL.withdraw + mpDe(m) + palabraHex(x) + palabraHex(0) + yo() + yo();
+  }
+  const que = t('q.retirarPrestamo', { x: cant(x, p.decimales, 2), s: p.simbolo });
+  operar([{ que, to: CFG.morpho.evm, data }], que);
+}
+
+/** Pestaña «Prestar»: poner o retirar USDC (o EURC) del lado del prestamista del mercado. */
+function pintarPrestar(cuerpo, m, n, v) {
+  const p = m.prestamo;
+  const modo = est.ventana.modoPrestar || 'poner';
+  cuerpo.append(el('p', 'sub', t('pr.texto', { s: p.simbolo })));
+  const modos = el('div', 'segmentos');
+  for (const k of ['poner', 'quitar']) {
+    const b = el('button', modo === k ? 'activo' : '', t(`pr.${k}`));
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      est.ventana.modoPrestar = k;
+      est.op = null;
+      pintarApp();
+    });
+    modos.append(b);
+  }
+  cuerpo.append(modos);
+  const poner = modo === 'poner';
+  cuerpo.append(el('p', 'sub', poner ? t('pr.enWallet', { x: cant(saldo(p), p.decimales, 2), s: p.simbolo }) : t('pr.tuyo', { x: cant(n.prestado, p.decimales, 2), s: p.simbolo })));
+  const clave = `s-${m.valor}`;
+  const max = poner ? maxPrestable(p) : n.prestado < n.libre ? n.prestado : n.libre;
+  const fila = el('div', 'campo-max');
+  const i = campo(clave, `${t('app.cantidad')} (${p.simbolo})`);
+  i.addEventListener('input', () => {
+    if (est.op?.tipo === 'error' && !est.operando) {
+      est.op = null;
+      for (const a of v.querySelectorAll('.aviso.error')) a.remove();
+    }
+    resumenPrestar(m, modo, clave);
+  });
+  const bm = el('button', 'enlace-boton', t('app.max'));
+  bm.type = 'button';
+  bm.addEventListener('click', () => {
+    est.campos[clave] = aTexto(max, p.decimales);
+    i.value = est.campos[clave];
+    resumenPrestar(m, modo, clave);
+  });
+  fila.append(i, bm);
+  cuerpo.append(fila);
+  const resumen = el('dl', 'resumen');
+  resumen.id = 'resumen-op';
+  cuerpo.append(el('h4', 'sub', t('v.resumen')), resumen);
+  const acc = el('div', 'acciones');
+  if (poner) acc.append(boton(t('pr.boton', { s: p.simbolo }), () => prestarPoner(m), { desactivado: maxPrestable(p) === 0n }));
+  else {
+    acc.append(boton(t('pr.botonQuitar', { s: p.simbolo }), () => prestarQuitar(m, false), { desactivado: n.prestado === 0n }));
+    acc.append(boton(t('pr.botonTodo'), () => prestarQuitar(m, true), { clase: 'secundario', desactivado: n.prestado === 0n }));
+  }
+  cuerpo.append(acc);
+  if (poner && p.evm === CFG.prestamo.evm && !cartera.proveedor?.esPasskey) cuerpo.append(el('p', 'sub', t('pr.gas')));
+}
+
+function resumenPrestar(m, modo, clave) {
+  const dl = caja('resumen-op');
+  if (!dl) return;
+  vaciar(dl);
+  const p = m.prestamo;
+  const n = numeros(m);
+  const d = est.mercados.get(m.valor);
+  const x = aUnidades(est.campos[clave], p.decimales) || 0n;
+  const signo = modo === 'poner' ? 1n : -1n;
+  const tuyo = n.prestado + signo * x > 0n ? n.prestado + signo * x : 0n;
+  const libre = n.libre + signo * x > 0n ? n.libre + signo * x : 0n;
+  const depositado = (d?.depositado ?? 0n) + signo * x;
+  const usoDespues = depositado > 0n ? Number(((d?.prestado ?? 0n) * 1_000_000n) / depositado) / 10_000 : 0;
+  const cambio = (ahora, despues) => {
+    const dd = el('dd');
+    dd.append(el('span', null, ahora));
+    if (x > 0n) dd.append(el('span', 'flecha', ' → '), el('span', null, despues));
+    return dd;
+  };
+  dl.append(el('dt', null, t('pr.tuPrestamo')), cambio(`${cant(n.prestado, p.decimales, 2)} ${p.simbolo}`, `${cant(tuyo, p.decimales, 2)} ${p.simbolo}`));
+  dl.append(el('dt', null, t('pr.uso')), cambio(pctNum(usoDe(d) * 100), pctNum(usoDespues)));
+  dl.append(el('dt', null, t('pr.libre')), cambio(`${cant(n.libre, p.decimales, 2)} ${p.simbolo}`, `${cant(libre, p.decimales, 2)} ${p.simbolo}`));
+  const apy = el('dd');
+  apy.append(el('span', 'salud bien', pctNum(apyDeposito(d))));
+  dl.append(el('dt', null, t('pr.apy')), apy);
 }
 
 function proteccion(m, activar) {
@@ -2379,9 +2552,11 @@ function totales(nums) {
   let valor = 0n;
   let deuda = 0n;
   let puedes = 0n;
+  let prestado = 0n;
   let peor = null;
   for (const { m, n } of nums) {
     valor += aUsd(n.valor, m);
+    prestado += aUsd(n.prestado, m);
     deuda += aUsd(n.deuda, m);
     if (n.estado.abierto) puedes += aUsd(n.recomendado, m);
     const hf = factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv);
@@ -2390,7 +2565,7 @@ function totales(nums) {
   let wallet = asociado(CFG.prestamo) ? saldo(CFG.prestamo) : est.usuario.gas / 10n ** 12n;
   if (CFG.eurc && est.euro) wallet += (saldo(CFG.eurc) * est.euro) / WAD;
   for (const x of TOKENS_GRIFO) wallet += valorToken(x);
-  return { valor, deuda, puedes, peor, wallet };
+  return { valor, deuda, puedes, peor, wallet, prestado };
 }
 
 function pintarCartera(forzar = true) {
@@ -2457,9 +2632,9 @@ function pintarCartera(forzar = true) {
   dir.append(el('code', null, u.evm), boton(t('app.copiar'), (e) => copiarTexto(u.evm, e.currentTarget), { clase: 'secundario pequeno' }), ex);
   art.append(dir);
   const total = el('div', 'valor-total');
-  const neto = tot.wallet + tot.valor - tot.deuda;
+  const neto = tot.wallet + tot.valor + tot.prestado - tot.deuda;
   total.append(el('span', 'sub', t('cartera.total')), el('strong', null, dolares6(neto > 0n ? neto : 0n)));
-  total.append(el('span', 'sub', t('cartera.desglose', { a: dolares6(tot.wallet), b: dolares6(tot.valor), c: dolares6(tot.deuda) })));
+  total.append(el('span', 'sub', t('cartera.desglose', { a: dolares6(tot.wallet), b: dolares6(tot.valor), d: dolares6(tot.prestado), c: dolares6(tot.deuda) })));
   art.append(total, el('span', 'sub', t('app.usdc', { h: cant(u.gas, 18, 2) })));
   co.append(art);
 
@@ -2498,7 +2673,7 @@ function pintarCartera(forzar = true) {
 
 function tarjetaPosiciones(nums) {
   const art = el('article', 'tarjeta posiciones');
-  const con = nums.filter(({ n }) => n.pos.garantia > 0n || n.deuda > 0n);
+  const con = nums.filter(({ n }) => n.pos.garantia > 0n || n.deuda > 0n || n.prestado > 0n);
   const cab = el('div', 'cabecera');
   cab.append(el('h3', null, t('pos.titulo')));
   if (con.length) cab.append(el('span', 'sub', String(con.length)));
@@ -2525,9 +2700,23 @@ function filaPosicion(m, n) {
   const tit = el('div', 'mk-titulo');
   tit.append(el('strong', null, c?.nombre || m.nombre), el('span', 'sub', `${g.simbolo} → ${p.simbolo}`));
   const hf = factorSalud(n.pos.garantia, n.precio, n.deuda, m.lltv);
-  cab.append(icono(m.accion, c?.sector), tit, chipSalud(hf));
+  const prestamista = n.pos.garantia === 0n && n.deuda === 0n;
+  const mercadoD = est.mercados.get(m.valor);
+  cab.append(icono(m.accion, c?.sector), tit, prestamista ? el('span', 'salud bien', `${pctNum(apyDeposito(mercadoD))} APY`) : chipSalud(hf));
   f.append(cab);
   const datos = el('div', 'posicion-datos');
+  if (n.prestado > 0n) {
+    const dp = el('div');
+    dp.append(el('span', 'sub', t('pos.prestado')), el('strong', null, `${cant(n.prestado, p.decimales, 2)} ${p.simbolo}`), el('span', 'sub', `${pctNum(apyDeposito(mercadoD))} APY`));
+    datos.append(dp);
+  }
+  if (prestamista) {
+    f.append(datos);
+    const acc = el('div', 'acciones');
+    acc.append(boton(t('pos.prestarBoton'), () => abrirVentana(m, 'prestar'), { clase: 'secundario pequeno' }));
+    f.append(acc);
+    return f;
+  }
   const d1 = el('div');
   d1.append(el('span', 'sub', t('pos.garantia')), el('strong', null, `${cant(n.pos.garantia, g.decimales)} ${g.simbolo}`), el('span', 'sub', n.precio > 0n ? importe(n.valor, m) : '—'));
   const mercado = est.mercados.get(m.valor);
@@ -2556,6 +2745,7 @@ function filaPosicion(m, n) {
   acc.append(boton(t('panel.gestionar'), () => abrirVentana(m, n.deuda > 0n ? 'devolver' : 'retirar'), { clase: 'secundario pequeno' }));
   if (n.estado.abierto && n.puedePedir > 0n) acc.append(boton(t('pos.pedir'), () => abrirVentana(m, 'pedir'), { clase: 'secundario pequeno' }));
   if (CFG.escudo && n.deuda > 0n) acc.append(boton(t('pos.escudoBoton'), () => abrirVentana(m, 'escudo'), { clase: 'secundario pequeno' }));
+  if (n.prestado > 0n) acc.append(boton(t('pos.prestarBoton'), () => abrirVentana(m, 'prestar'), { clase: 'secundario pequeno' }));
   f.append(acc);
   return f;
 }
@@ -3020,6 +3210,7 @@ function detallesMercado(m, x) {
     filas(tu, [
       [t('mk.tuGarantia'), `${cant(n.pos.garantia, m.garantia.decimales)} ${m.garantia.simbolo}`],
       [t('mk.tuDeuda'), `${cant(n.deuda, p.decimales, 2)} ${p.simbolo}`],
+      ...(n.prestado > 0n ? [[t('pos.prestado'), `${cant(n.prestado, p.decimales, 2)} ${p.simbolo}`]] : []),
       [t('mk.enWallet'), asociado(m.garantia) ? `${cant(saldo(m.garantia), m.garantia.decimales)} ${m.garantia.simbolo}` : '—'],
     ]);
     const salud = el('div', 'mk-salud');
@@ -3037,6 +3228,9 @@ function detallesMercado(m, x) {
     if (n.deuda > 0n) acc.append(boton(t('mk.devolver'), () => ir('devolver'), { clase: 'secundario pequeno' }));
     if (n.pos.garantia > 0n) acc.append(boton(t('mk.retirar'), () => ir('retirar'), { clase: 'secundario pequeno' }));
   }
+  const bp = boton(t('mk.prestar', { s: p.simbolo }), () => ir('prestar'), { clase: 'secundario pequeno' });
+  bp.classList.add('mk-prestar');
+  acc.append(bp);
   det.append(acc);
   const enl = el('p', 'sub mk-enlaces');
   enl.append(
@@ -3065,7 +3259,7 @@ function campo(clave, marcador) {
   return i;
 }
 
-const PESTANAS = ['depositar', 'retirar', 'pedir', 'devolver', 'proteccion', ...(CFG.escudo ? ['escudo'] : [])];
+const PESTANAS = ['depositar', 'retirar', 'pedir', 'devolver', 'proteccion', ...(CFG.escudo ? ['escudo'] : []), 'prestar'];
 
 function abrirVentana(m, pestana) {
   est.ventana = { valor: m.valor, pestana };
@@ -3125,7 +3319,7 @@ function pintarVentana(forzar = true) {
   // Pestañas
   const tabs = el('div', 'pestanas');
   tabs.setAttribute('role', 'tablist');
-  const nombres = { depositar: 'app.depositar', retirar: 'app.retirar', pedir: 'app.pedir', devolver: 'app.devolver', proteccion: 'v.proteccionCorta', escudo: 'es.pestana' };
+  const nombres = { depositar: 'app.depositar', retirar: 'app.retirar', pedir: 'app.pedir', devolver: 'app.devolver', proteccion: 'v.proteccionCorta', escudo: 'es.pestana', prestar: 'pr.pestana' };
   for (const k of PESTANAS) {
     const b = el('button', k === pest ? 'activa' : null, t(nombres[k]));
     b.type = 'button';
@@ -3143,6 +3337,8 @@ function pintarVentana(forzar = true) {
   const cuerpo = el('div', 'cuerpo');
   if (pest === 'escudo') {
     pintarEscudo(cuerpo, m);
+  } else if (pest === 'prestar') {
+    pintarPrestar(cuerpo, m, n, v);
   } else if (pest === 'proteccion') {
     const on = est.usuario?.autorizado.get(m.valor) === true;
     const fila = el('div', 'cabecera');
@@ -3211,7 +3407,17 @@ function pintarVentana(forzar = true) {
   if (aviso) cuerpo.append(aviso);
   caja2.append(cuerpo);
   v.append(caja2);
-  if (pest !== 'proteccion' && pest !== 'escudo') {
+  // La pestaña activa, a la vista (en el móvil la fila de pestañas se desplaza y «Prestar» queda a la derecha).
+  requestAnimationFrame(() => {
+    const fila = v.querySelector('.pestanas');
+    const activa = fila?.querySelector('.activa');
+    if (!fila || !activa) return;
+    const a = fila.getBoundingClientRect();
+    const b = activa.getBoundingClientRect();
+    fila.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+  });
+  if (pest === 'prestar') resumenPrestar(m, est.ventana.modoPrestar || 'poner', `s-${m.valor}`);
+  else if (pest !== 'proteccion' && pest !== 'escudo') {
     const esGarantia = pest === 'depositar' || pest === 'retirar';
     actualizarResumen(m, pest, `${esGarantia ? 'g' : 'p'}-${m.valor}`, esGarantia ? g : p);
   }
@@ -3254,8 +3460,11 @@ function actualizarResumen(m, pest, clave, token) {
     return dd2;
   };
   const salud = el('dt', null, t('salud.titulo'));
-  dl.append(salud, cambio(txtSalud(a.salud), txtSalud(b.salud), (antes) => `salud ${claseSalud(antes ? a.salud : b.salud)}`));
-  dl.append(el('dt', null, t('app.ltv')), cambio(a.deuda > 0n ? pctNum(a.ltv) : '—', b.deuda > 0n ? pctNum(b.ltv) : '—'));
+  // Sin ningún precio todavía (ni la media), la salud y el LTV no se pueden calcular: «—», no 0,00.
+  const sinPrecio = numeros(m).precio === 0n;
+  const txt = (s, deuda) => (sinPrecio && deuda > 0n ? '—' : txtSalud(s));
+  dl.append(salud, cambio(txt(a.salud, a.deuda), txt(b.salud, b.deuda), (antes) => (sinPrecio ? null : `salud ${claseSalud(antes ? a.salud : b.salud)}`)));
+  dl.append(el('dt', null, t('app.ltv')), cambio(a.deuda > 0n && !sinPrecio ? pctNum(a.ltv) : '—', b.deuda > 0n && !sinPrecio ? pctNum(b.ltv) : '—'));
   dl.append(el('dt', null, t('app.liq')), cambio(a.precioLiq > 0n ? usd(a.precioLiq) : '—', b.precioLiq > 0n ? usd(b.precioLiq) : '—'));
 }
 
