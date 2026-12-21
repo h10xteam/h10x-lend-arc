@@ -1,0 +1,20 @@
+{
+  "red": "arc-testnet",
+  "version": "demo",
+  "bloque": 78438279,
+  "valor": "DEMO",
+  "nombre": "H10X Demo",
+  "grupo": "A",
+  "lltv": "625000000000000000",
+  "preLltv": "575000000000000000",
+  "token": "0x8be4b2896b1E874E2Bf2a7FAA0194e8f7527E7F6",
+  "fuente": "0x761B44E1ed986616780bCe730de0d0e0C41Fe1ea",
+  "oraculo": "0x1bF206Acb8772a883c841F1dBd23BF620eb09430",
+  "preliq": "0x6b98B12B150224fd749D881A23926b8dBFa70387",
+  "prestatario": "0x3459112186a6F2EA6963b9d2055aceC2B4C99d78",
+  "id": "0x0401badfd48673f0fdb04f8ee04281fa9f588c988d2631a4e9d9c1fe80e8e926",
+  "precioInicial": "10000000000000000000",
+  "garantia": "100000000",
+  "deuda": "5600000",
+  "liquidez": "7000000"
+}
