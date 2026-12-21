@@ -120,3 +120,8 @@ Hecho por H10X team. Prototipo en testnet, revisado por el equipo.
   total prestado, liquidez libre, uso y lo tuyo, con «Prestar» y «Retirar». Primero los mercados donde ya prestas.
 - Antes de enviar, la web pregunta a la wallet qué cuenta tiene ahora (`eth_accounts`; si no hay, la pide). Si la
   wallet del móvil perdió el permiso («must provide an Ethereum address»), lo explica y vuelve a pedir el permiso.
+
+## v0.6.1
+
+- Selector de red Hedera / Arc en la cabecera (en el móvil, en la portada): «Hedera» lleva a
+  `https://lend.h10xindex.xyz/?red=hedera`, que entra directo en la app de Hedera sin volver a preguntar. Caché `v=11`.

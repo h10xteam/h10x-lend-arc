@@ -2,7 +2,7 @@
 
 Borrow USDC or EURC against tokenized US stocks on [Arc](https://arc.io), Circle's stablecoin-native L1.
 
-- **Live app (testnet):** https://lendingarc.h10xindex.xyz
+- **Live app (testnet):** [lend.h10xindex.xyz](https://lend.h10xindex.xyz/?red=arc) (the Arc version runs at lendingarc.h10xindex.xyz; lend.h10xindex.xyz is the entry for H10X Lend on Arc and Hedera)
 - **Network:** Arc testnet, chain ID 5042002. Addresses in [`deployments/`](deployments/).
 - **Verified source:** every deployed contract is verified on [Sourcify](https://repo.sourcify.dev/5042002).
 - **Status:** testnet prototype. Not audited. Test tokens have no value.

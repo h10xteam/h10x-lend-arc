@@ -454,6 +454,9 @@ async function esperarTexto(page, t, ms = 15_000) {
   await page.locator('#mk-lista .mk-tarjeta').first().waitFor();
   await page.locator('.mk-tarjeta[data-valor="NVDA"] .mk-ver').click();
   await esperarTexto(page, 'Chainlink (Arbitrum)');
+  // v0.6.1: selector de red en la cabecera (Hedera lleva a lend.h10xindex.xyz sin volver a preguntar).
+  assert.equal(await page.locator('.barra .redes a.red').getAttribute('href'), 'https://lend.h10xindex.xyz/?red=hedera');
+  assert.equal(await page.locator('.barra .redes .red.activa').innerText(), 'Arc');
   if (CFG.mercados.some((m) => m.demo)) {
     // v0.6: el mercado de demostración, con su etiqueta, su fuente manual y el keeper; sin grifo.
     const demo = page.locator('.mk-tarjeta[data-valor="DEMO"]');

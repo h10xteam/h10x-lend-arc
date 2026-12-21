@@ -15,6 +15,7 @@ broadcast/
 deployments/*.json
 !deployments/arc-testnet.json
 !deployments/arc-testnet-v04.json
+!deployments/arc-testnet-demo.json
 !deployments/alimentador-fuentes.json
 web/sitio/config.js
 web/sitio/cartera.js
@@ -23,4 +24,3 @@ web/sitio/passkey.js
 web/sitio/passkey.js.LEGAL.txt
 web/pruebas/capturas/
 web/sitio/iconos/
-!deployments/arc-testnet-demo.json

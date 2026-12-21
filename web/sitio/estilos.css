@@ -584,3 +584,15 @@ p.cadenas { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-it
 .pv-tarjeta .acciones { margin: 0; }
 .pv-riesgo { max-width: 760px; }
 @media (max-width: 900px) { .pv-lista { grid-template-columns: 1fr; } .nav-movil a { font-size: 11px; } }
+
+/* v0.6.1: selector de red (Hedera / Arc), igual que en lend.h10xindex.xyz */
+.redes { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; }
+.red { padding: 4px 10px; border-radius: 999px; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+a.red:hover { color: var(--text); text-decoration: none; }
+.red.activa { background: var(--mint-soft); color: var(--mint); }
+.redes-movil { display: none; }
+/* En el móvil la cabecera no tiene sitio (logo, idioma y wallet): el selector baja a la portada. */
+@media (max-width: 560px) {
+  .barra .redes { display: none; }
+  .redes-movil { display: flex; width: max-content; margin: -6px 0 16px; }
+}
