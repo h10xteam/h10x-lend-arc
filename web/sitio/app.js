@@ -438,6 +438,10 @@ const T = {
     'oraculo.desviacion': 'Deviation',
     'oraculo.fuentes': 'Sources',
     'fuente.chainlink': 'Chainlink (Arbitrum)',
+    'fuente.manual': 'Manual price (demo)',
+    'mk.demo': 'Demo · manual price',
+    'mk.keeper': 'Liquidation keeper',
+    'mk.demoNota': 'Demo market: test token with a price we set by hand to show the Dutch auctions and the keeper live. No faucet.',
     'fuente.segunda': 'SODAX',
     'fuente.pyth': 'Pyth on Arc',
     'oraculo.sinPrecio': 'no price',
@@ -841,6 +845,10 @@ const T = {
     'oraculo.desviacion': 'Desviación',
     'oraculo.fuentes': 'Fuentes',
     'fuente.chainlink': 'Chainlink (Arbitrum)',
+    'fuente.manual': 'Precio manual (demo)',
+    'mk.demo': 'Demo · precio manual',
+    'mk.keeper': 'Keeper de liquidaciones',
+    'mk.demoNota': 'Mercado de demostración: token de prueba con un precio que fijamos a mano para enseñar en vivo las subastas holandesas y el keeper. Sin grifo.',
     'fuente.segunda': 'SODAX',
     'fuente.pyth': 'Pyth en Arc',
     'oraculo.sinPrecio': 'sin precio',
@@ -1105,7 +1113,7 @@ async function leerLente() {
       umbral: x(17),
       maxConfirmable: x(18),
       maxEdad: Number(x(19)),
-      fuentes: FUENTES.slice(0, Math.min(Number(x(20)), 3)).map((tipo, i) => ({ tipo, precio: x(21 + 2 * i), fecha: Number(x(22 + 2 * i)) })),
+      fuentes: (m.fuentes?.length ? m.fuentes.map((f) => f.tipo) : FUENTES).slice(0, Math.min(Number(x(20)), 3)).map((tipo, i) => ({ tipo, precio: x(21 + 2 * i), fecha: Number(x(22 + 2 * i)) })),
     });
   });
   return { oraculos, mercados };
@@ -1377,7 +1385,7 @@ function textoEventoOraculo(l) {
 const sinRepetir = (xs) => [...new Map(xs.map((x) => [x.evm.toLowerCase(), x])).values()];
 const TOKENS = sinRepetir([CFG.prestamo, ...(CFG.eurc ? [CFG.eurc] : []), ...CFG.mercados.map((m) => m.garantia)]);
 /** Lo que da nuestro grifo: las acciones de prueba. El USDC lo da el grifo de Circle. */
-const TOKENS_GRIFO = sinRepetir(CFG.mercados.map((m) => m.garantia));
+const TOKENS_GRIFO = sinRepetir(CFG.mercados.filter((m) => !m.demo && m.garantia.grifo > 0).map((m) => m.garantia));
 /** v0.4: importes de EURC a dólares con el euro de la fuente del oráculo (0 si aún no hay precio del euro). */
 const aUsd = (v, m) => (m.prestamo.euro ? (est.euro ? (v * est.euro) / WAD : 0n) : v);
 const corta = (d) => `${d.slice(0, 6)}…${d.slice(-4)}`;
@@ -3074,6 +3082,7 @@ const GRUPOS_FILTRO = ['todos', 'A', 'B', 'C', 'fondos'];
 const ANIO = 31_536_000;
 /** Colores por sector para los iconos con el ticker (sin logotipos de las empresas). */
 const COLOR_SECTOR = {
+  demo: ['#f2b679', '#4a2c12'],
   tecnologia: ['#8fb8ff', '#203a63'],
   semis: ['#66df9c', '#123a27'],
   comunicacion: ['#c8a2ff', '#35215a'],
@@ -3332,7 +3341,8 @@ function tarjetaMercado(m, x) {
 
   const etiquetas = el('div', 'mk-etiquetas');
   etiquetas.append(chipGrupo(m.grupo), el('span', 'mk-etiqueta', `LLTV ${pctWad(m.lltv)}`));
-  if (c?.sector) etiquetas.append(el('span', 'mk-etiqueta', nombreSector(c.sector)));
+  if (m.demo) etiquetas.append(el('span', 'mk-etiqueta mk-demo', t('mk.demo')));
+  else if (c?.sector) etiquetas.append(el('span', 'mk-etiqueta', nombreSector(c.sector)));
   art.append(etiquetas);
 
   const rej = el('div', 'mk-datos');
@@ -3387,6 +3397,14 @@ function detallesMercado(m, x) {
       ul.append(li);
     }
     det.append(el('h4', 'sub', t('oraculo.fuentes')), ul);
+  }
+  if (m.demo) {
+    det.append(el('p', 'nota mk-demo-nota', t('mk.demoNota')));
+    if (CFG.keeper) {
+      const k = el('p', 'nota');
+      k.append(`${t('mk.keeper')}: `, enlace(`${CFG.explorador}/address/${CFG.keeper.evm}`, `${CFG.keeper.evm.slice(0, 6)}…${CFG.keeper.evm.slice(-4)}`));
+      det.append(k);
+    }
   }
 
   if (est.usuario) {

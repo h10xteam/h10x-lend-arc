@@ -69,7 +69,8 @@ function lente(sel, args) {
     const d = [];
     CFG.mercados.forEach((m, k) => {
       // v0.4: los mercados en EURC tienen el precio de su acción en euros (1 EUR = 1,08 $).
-      const p = k < PRECIOS.length ? BigInt(PRECIOS[k]) * E18 : (BigInt(PRECIOS[CFG.mercados.findIndex((x) => x.valor === m.accion)]) * E18 * 100n) / 108n;
+      // v0.6: el mercado de demostración, a 10 $ con su única fuente (la manual).
+      const p = m.demo ? 10n * E18 : k < PRECIOS.length ? BigInt(PRECIOS[k]) * E18 : (BigInt(PRECIOS[CFG.mercados.findIndex((x) => x.valor === m.accion)]) * E18 * 100n) / 108n;
       const cerrado = st.cerrado.has(m.accion);
       const x = Array(27).fill(0n);
       x[0] = st.mercado[k].supply;
@@ -86,7 +87,7 @@ function lente(sel, args) {
       x[17] = 5n * 10n ** 16n;
       x[18] = 45n * 10n ** 16n;
       x[19] = 900n;
-      x[20] = 2n;
+      x[20] = m.demo ? 1n : 2n;
       x[21] = p;
       x[22] = BigInt(ahora() - (cerrado ? 7200 : 60));
       x[23] = (p * 1001n) / 1000n;
@@ -453,6 +454,17 @@ async function esperarTexto(page, t, ms = 15_000) {
   await page.locator('#mk-lista .mk-tarjeta').first().waitFor();
   await page.locator('.mk-tarjeta[data-valor="NVDA"] .mk-ver').click();
   await esperarTexto(page, 'Chainlink (Arbitrum)');
+  if (CFG.mercados.some((m) => m.demo)) {
+    // v0.6: el mercado de demostración, con su etiqueta, su fuente manual y el keeper; sin grifo.
+    const demo = page.locator('.mk-tarjeta[data-valor="DEMO"]');
+    assert.match(await demo.locator('.mk-etiqueta.mk-demo').innerText(), /Demo · manual price/);
+    await demo.locator('.mk-ver').click();
+    await esperarTexto(page, 'Manual price (demo)');
+    assert.match(await demo.innerText(), /Liquidation keeper: 0xeeee…eeee/);
+    assert.equal(await demo.locator('a', { hasText: '0xeeee…eeee' }).getAttribute('href'), `${CFG.explorador}/address/${CFG.keeper.evm}`);
+    await page.screenshot({ path: 'capturas/11-demo.png' });
+    console.log('✓ mercado de demostración: etiqueta, fuente manual y keeper');
+  }
   await ctx.close();
   st.lotes = true;
   console.log('✓ un RPC que no acepta lotes: la web pide una a una y funciona');
@@ -497,13 +509,14 @@ tx = st.enviadas.at(-1);
 assert.equal(tx.sel, '0xdba89d1c');
 assert.equal(tx.a[0], 32n);
 assert.equal(tx.a[1], 10n);
-assert.deepEqual(tx.a.slice(2).map(dirDe), [...new Set(CFG.mercados.map((m) => m.garantia.evm))].slice(1));
+assert.deepEqual(tx.a.slice(2).map(dirDe), [...new Set(CFG.mercados.filter((m) => !m.demo).map((m) => m.garantia.evm))].slice(1));
 assert.match(await grifo.innerText(), /tNVDA\s*You have 5/);
 st.fallarNvdaEnLote = true;
 await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 await page.waitForTimeout(31_000); // un refresco de la cuenta con el saldo de tNVDA fallando dentro del lote
 assert.match(await grifo.innerText(), /tNVDA\s*You have 5/);
 st.fallarNvdaEnLote = false;
+assert.ok(!(await grifo.innerText()).includes('tDEMO'), 'el grifo no reparte tDEMO');
 console.log('✓ grifo: pedir(tNVDA) y pedirVarios con las otras 10, con los saldos nuevos');
 
 // Depositar 2 tNVDA

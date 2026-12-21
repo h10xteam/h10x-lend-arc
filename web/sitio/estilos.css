@@ -401,6 +401,8 @@ footer { max-width: 1160px; margin: 56px auto 0; padding: 24px clamp(16px, 4vw, 
 .icono.monograma.largo { font-size: 10.5px; letter-spacing: -0.02em; }
 .mk-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .mk-etiqueta { font-size: 11.5px; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.mk-etiqueta.mk-demo { color: var(--warn); border-color: currentColor; }
+.mk-demo-nota { color: var(--text-2); }
 .mk-datos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; padding: 12px 0 0; border-top: 1px solid var(--line); }
 .mk-dato { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .mk-dato strong { font-variant-numeric: tabular-nums; font-size: 15.5px; font-weight: 600; overflow-wrap: anywhere; }

@@ -23,6 +23,11 @@ Borrow USDC or EURC against tokenized US stocks on [Arc](https://arc.io), Circle
 - **Auto-repay:** borrowers pre-fund a budget in `EscudoH10X` with a trigger and a target health factor. The protector
   agent (`scripts/agente-protector.mjs`) repays debt from that budget before a liquidation. Only the borrower can
   withdraw the budget.
+- **Liquidation keeper** (`scripts/keeper.mjs`, rules in `scripts/lib/keeper.mjs`): an open-source reference
+  liquidator that signs with a Circle developer-controlled wallet. It opens pre-liquidation auctions, waits for a
+  minimum bonus, and liquidates through `LiquidadorSubasta` during the exclusive window or through Morpho otherwise.
+- **Demo market** (`contracts/script/DemoArc.s.sol`): a test stock with a manually set price and a short circuit
+  breaker, so the auctions and the keeper can be shown live at any time (`scripts/demo.mjs`).
 
 ## Circle integrations
 
@@ -42,7 +47,7 @@ Borrow USDC or EURC against tokenized US stocks on [Arc](https://arc.io), Circle
 | `contracts/script` | Foundry deployment scripts for Arc testnet |
 | `contracts/test` | Unit, attack, invariant and fuzz tests |
 | `contracts/vendor/morpho-blue` | Morpho Blue, unmodified |
-| `scripts` | Deployment wrappers, price feeder, protector agent, contract verification (Node, no dependencies) |
+| `scripts` | Deployment wrappers, price feeder, protector agent, liquidation keeper, contract verification (Node, no dependencies) |
 | `web` | Static site, WalletConnect and passkey modules, Caddy config, browser tests |
 | `deployments` | Arc testnet addresses |
 | `docs` | Design notes and changelogs (in Spanish) |
@@ -56,6 +61,7 @@ bash scripts/preparar.sh            # pins forge-std, builds, checks bytecode fi
 forge test
 node scripts/pruebas-alimentador.mjs
 node scripts/pruebas-agente.mjs
+node scripts/pruebas-keeper.mjs
 ```
 
 The browser tests for the web are in [`web/pruebas`](web/pruebas/LEEME.md).
@@ -66,10 +72,12 @@ The browser tests for the web are in [`web/pruebas`](web/pruebas/LEEME.md).
 node scripts/cuenta-nueva.mjs                 # deployer account, written to .env (mode 600)
 bash scripts/desplegar.sh                     # simulate; then --enviar to broadcast
 bash scripts/desplegar-v04.sh                 # EscudoH10X and the EURC markets; then --enviar
+bash scripts/desplegar-demo.sh                # demo market with a manual price; then --enviar
 node scripts/verificar-contratos.mjs --sourcify
 ```
 
-The feeder and the protector agent run as services (`scripts/alimentador.sh`, `scripts/agente.sh`). The web is built
+The feeder, the protector agent and the keeper run as services (`scripts/alimentador.sh`, `scripts/agente.sh`,
+`scripts/keeper.sh`). The web is built
 and installed as described in [`web/LEEME.md`](web/LEEME.md).
 
 ## Security

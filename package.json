@@ -1,6 +1,6 @@
 {
   "name": "h10x-lend-arc",
-  "version": "0.4.2",
+  "version": "0.6.3",
   "private": true,
   "description": "H10X Lend en Arc: mercados aislados de Morpho Blue para pedir USDC con acciones tokenizadas, con H10X Oracle y liquidaciones a la holandesa. v0.1.0: contratos portados desde h10x-lend v0.7.1 (Hedera).",
   "author": "H10X team",

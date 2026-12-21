@@ -34,7 +34,7 @@ const SOLO = args.includes('--solo') ? (args[args.indexOf('--solo') + 1] ?? '').
 const EXPLORADOR = (process.env.EXPLORADOR || ARC_TESTNET.explorador).replace(/\/$/, '');
 const API = `${EXPLORADOR}/api`;
 // v0.4.2: la plataforma (PlataformaArc) y la v0.4 (V04Arc: EscudoH10X, fuentes y mercados en EURC).
-const ENVIOS = ['PlataformaArc.s.sol', 'V04Arc.s.sol']
+const ENVIOS = ['PlataformaArc.s.sol', 'V04Arc.s.sol', 'DemoArc.s.sol']
   .map((s) => join(RAIZ, 'broadcast', s, String(ARC_TESTNET.chainId), 'run-latest.json'))
   .filter((r) => existsSync(r));
 const SALIDA_FORGE = join(RAIZ, 'contracts', 'out');

@@ -246,6 +246,8 @@ def generar(p, ruta=None):
         m["prestamo"] = cfg["prestamo"]
     eurc = v04(ruta, cfg) if ruta else 0
     print(f"v0.4: {eurc} mercados en EURC" if eurc else "v0.4: sin arc-testnet-v04.json (solo USDC)")
+    print("v0.6: mercado de demostración" if ruta and demo(ruta, cfg) else "v0.6: sin arc-testnet-demo.json (sin mercado de demostración)")
+    print(f"v0.6: keeper {cfg['keeper']['evm']}" if ruta and keeper(ruta, cfg) else "v0.6: sin keeper-estado.json (sin keeper)")
     fecha = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
     return (
         f"// Generado por generar-config.py el {fecha}. H10X Lend en Arc: direcciones públicas de la plataforma de\n"
@@ -292,6 +294,52 @@ def v04(ruta, cfg):
     cfg["escudo"] = entidad(direccion(p, "escudo", "v04"))
     cfg["euro"] = {"evm": direccion(p, "fuenteEuro", "v04"), "tipo": p.get("tipoFuenteEuro")}
     return n
+
+
+def demo(ruta, cfg):
+    """v0.6 (si existe deployments/arc-testnet-demo.json): el mercado tDEMO con precio manual, para enseñar el keeper.
+    Va marcado como demo, con su fuente manual, sin grifo (el token lo tiene la cuenta de despliegue)."""
+    r = ruta.parent / "arc-testnet-demo.json"
+    if not r.exists():
+        return False
+    p = json.loads(r.read_text(encoding="utf-8"))
+    if p.get("red") != "arc-testnet" or p.get("valor") != "DEMO" or p.get("grupo") != "A":
+        raise Mal("arc-testnet-demo.json: red, valor o grupo inesperados")
+    lltv = entero(p.get("lltv"), "demo.lltv", 10**18)
+    pre = entero(p.get("preLltv"), "demo.preLltv", 10**18)
+    if (lltv, pre) != GRUPOS["A"] or not RE_MERCADO.match(p.get("id") or ""):
+        raise Mal("arc-testnet-demo.json: LLTV o id inesperados")
+    token = direccion(p, "token", "demo")
+    nombre = "H10X Demo"
+    cfg["sectores"] = [*cfg["sectores"], {"id": "demo", "es": "Demostración", "en": "Demo"}]
+    cfg["catalogo"].append({"valor": "DEMO", "nombre": nombre, "sector": "demo", "tipo": "demo", "grupo": "A", "estado": "activo",
+                            "peorApertura": None, "lltv": Grande(lltv)})
+    cfg["mercados"].append({
+        "valor": "DEMO",
+        "nombre": nombre,
+        "grupo": "A",
+        "lltv": Grande(lltv),
+        "preLltv": Grande(pre),
+        "garantia": {"simbolo": "tDEMO", "id": token, "evm": token, "decimales": DECIMALES_ACCION, "grifo": 0},
+        "id": p["id"].lower(),
+        "oraculo": entidad(direccion(p, "oraculo", "demo")),
+        "fuentes": [{"tipo": "manual", **entidad(direccion(p, "fuente", "demo"))}],
+        "preliq": entidad(direccion(p, "preliq", "demo")),
+        "accion": "DEMO",
+        "prestamo": cfg["prestamo"],
+        "demo": True,
+    })
+    return True
+
+
+def keeper(ruta, cfg):
+    """v0.6 (si existe deployments/keeper-estado.json): la dirección del keeper, para enseñarla en la web."""
+    r = ruta.parent / "keeper-estado.json"
+    if not r.exists():
+        return False
+    p = json.loads(r.read_text(encoding="utf-8"))
+    cfg["keeper"] = entidad(direccion(p, "direccion", "keeper"))
+    return True
 
 
 def main():

@@ -7,6 +7,8 @@
  *                                               guarda el fichero de recuperación en circle-recuperacion.dat (600)
  *   node scripts/agente-circle.mjs wallet    → crea un conjunto y una wallet EOA en ARC-TESTNET y las apunta en .env.agente
  *   node scripts/agente-circle.mjs ver       → enseña la wallet y su USDC en Arc (para el gas)
+ *   node scripts/agente-circle.mjs keeper    → v0.6: una segunda wallet en el mismo conjunto para el keeper de
+ *                                               liquidaciones (KEEPER_WALLET_ID y KEEPER_WALLET_ADDRESS en .env.agente)
  */
 import { randomBytes } from 'node:crypto';
 import { appendFileSync, chmodSync, writeFileSync } from 'node:fs';
@@ -86,7 +88,24 @@ if (orden === 'secreto') {
   const w = await circle.wallet(vars.CIRCLE_WALLET_ID);
   const saldo = BigInt(await clienteRpc(vars.ARC_RPC || ARC_TESTNET.rpc)('eth_getBalance', [w.address, 'latest']));
   console.log(`Wallet de Circle ${w.id} · ${w.blockchain} · ${w.state} · ${w.address} · ${usdcNativo(saldo)} USDC`);
+} else if (orden === 'keeper') {
+  if (!vars.CIRCLE_ENTITY_SECRET || !vars.CIRCLE_WALLET_SET_ID) {
+    console.error('✗ Antes: node scripts/agente-circle.mjs secreto y wallet (el conjunto del agente)');
+    process.exit(1);
+  }
+  const circle = clienteCircle({ apiKey: vars.CIRCLE_API_KEY, secreto: vars.CIRCLE_ENTITY_SECRET });
+  if (vars.KEEPER_WALLET_ID) {
+    const w = await circle.wallet(vars.KEEPER_WALLET_ID);
+    const saldo = BigInt(await clienteRpc(vars.ARC_RPC || ARC_TESTNET.rpc)('eth_getBalance', [w.address, 'latest']));
+    console.log(`Wallet del keeper ${w.id} · ${w.blockchain} · ${w.state} · ${w.address} · ${usdcNativo(saldo)} USDC`);
+    process.exit(0);
+  }
+  const w = await circle.crearWallet(vars.CIRCLE_WALLET_SET_ID);
+  apuntar({ KEEPER_WALLET_ID: w.id, KEEPER_WALLET_ADDRESS: w.address });
+  console.log(`✓ Wallet de Circle del keeper ${w.id} en ${w.blockchain}: ${w.address}`);
+  console.log(`  Ponle 20 USDC (gas y deuda que devuelve al liquidar): ${ARC_TESTNET.grifo} (Arc Testnet) → ${w.address}`);
+  console.log('  Después: node scripts/keeper.mjs --simular');
 } else {
-  console.log('Uso: node scripts/agente-circle.mjs secreto | wallet | ver');
+  console.log('Uso: node scripts/agente-circle.mjs secreto | wallet | ver | keeper');
   process.exit(1);
 }
