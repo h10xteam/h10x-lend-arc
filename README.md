@@ -4,7 +4,7 @@ Borrow USDC or EURC against tokenized US stocks on [Arc](https://arc.io), Circle
 
 - **Live app (testnet):** [lend.h10xindex.xyz](https://lend.h10xindex.xyz/?red=arc) (the Arc version runs at lendingarc.h10xindex.xyz; lend.h10xindex.xyz is the entry for H10X Lend on Arc and Hedera)
 - **Network:** Arc testnet, chain ID 5042002. Addresses in [`deployments/`](deployments/).
-- **Verified source:** every deployed contract is verified on [Sourcify](https://repo.sourcify.dev/5042002).
+- **Verified source:** all 89 deployed contracts are verified on Sourcify, for example [Morpho Blue](https://repo.sourcify.dev/5042002/0xB2f8d9A3a2c5d883d6CF089B51DF06C3ce79D6F3) and [the H10X Oracle of the tNVDA/USDC market](https://repo.sourcify.dev/5042002/0xC07bF7F4298ef360757F41bD7e61ac931539a98D). Full list with links: [docs/CONTRACTS.md](docs/CONTRACTS.md).
 - **Status:** testnet prototype. Not audited. Test tokens have no value.
 
 ## How it works
